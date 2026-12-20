@@ -1,0 +1,4507 @@
+{
+  "DashboardDebugManager": {},
+  "Version": 2,
+  "Id": "6f3c1d2e-8a41-4c9b-9d55-1b7e2c4a9f10",
+  "BaseHeight": 1440,
+  "BaseWidth": 2560,
+  "BackgroundColor": "#FF0B0F14",
+  "Screens": [
+    {
+      "RenderingSkip": 0,
+      "Name": "LMU",
+      "InGameScreen": true,
+      "IdleScreen": true,
+      "PitScreen": false,
+      "ScreenId": "2b8f9c41-7d3e-4e0a-9a51-6c2f8d1e4b77",
+      "AllowOverlays": true,
+      "IsForegroundLayer": false,
+      "IsOverlayLayer": false,
+      "OverlayTriggerExpression": {
+        "Expression": ""
+      },
+      "ScreenEnabledExpression": {
+        "Expression": ""
+      },
+      "OverlayMaxDuration": 0,
+      "OverlayMinDuration": 0,
+      "IsBackgroundLayer": false,
+      "BackgroundColor": "#FF0B0F14",
+      "Background": "None",
+      "MinimumRefreshIntervalMS": 0.0,
+      "Items": [
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF111821",
+          "BorderStyle": {
+            "RadiusTopLeft": 18,
+            "RadiusTopRight": 18,
+            "RadiusBottomLeft": 18,
+            "RadiusBottomRight": 18
+          },
+          "Height": 1380.0,
+          "Left": 30.0,
+          "Top": 30.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 1220.0,
+          "Name": "Rect1",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 54.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 76.0,
+          "Left": 60.0,
+          "Top": 44.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 1100.0,
+          "Name": "Text2",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuTrackTitle(54);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 44.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 76.0,
+          "Left": 60.0,
+          "Top": 44.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 1100.0,
+          "Name": "Text3",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuTrackTitle(44);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 36.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 76.0,
+          "Left": 60.0,
+          "Top": 44.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 1100.0,
+          "Name": "Text4",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuTrackTitle(36);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 44.0,
+          "Text": "",
+          "TextColor": "#FF4F8DFF",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 64.0,
+          "Left": 60.0,
+          "Top": 118.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 920.0,
+          "Name": "Text5",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 250.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('sessionLine');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 40.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 64.0,
+          "Left": 400.0,
+          "Top": 118.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 40.0,
+          "Name": "Text6",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "Left": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuCarNameLeft();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Left"
+            },
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuCarName() ? '|' : '';"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageFromFileItem, SimHub.Plugins",
+          "ImagePath": "",
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 48.0,
+          "Left": 430.0,
+          "Top": 126.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 96.0,
+          "Name": "Logo7",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "ImagePath": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLogoPath();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "ImagePath"
+            },
+            "Left": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLogoLeft();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Left"
+            },
+            "Width": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLogoW();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Width"
+            },
+            "Height": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLogoH();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Height"
+            },
+            "Top": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLogoTop();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Top"
+            },
+            "Visible": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLogoVisible();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 40.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 64.0,
+          "Left": 460.0,
+          "Top": 118.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 760.0,
+          "Name": "Text8",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "Left": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuCarNameTextLeft();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Left"
+            },
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuCarNameFit(40);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 34.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 64.0,
+          "Left": 460.0,
+          "Top": 118.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 760.0,
+          "Name": "CarName34",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "Left": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuCarNameTextLeft();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Left"
+            },
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuCarNameFit(34);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 28.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 64.0,
+          "Left": 460.0,
+          "Top": 118.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 760.0,
+          "Name": "CarName28",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "Left": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuCarNameTextLeft();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Left"
+            },
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuCarNameFit(28);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 54.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 2,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 76.0,
+          "Left": 820.0,
+          "Top": 44.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 300.0,
+          "Name": "Text9",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 250.0,
+          "Bindings": {
+            "Left": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLapCurrentLeft(1220, 300);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Left"
+            },
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLapCurrent();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 54.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 2,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 76.0,
+          "Left": 1000.0,
+          "Top": 44.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 220.0,
+          "Name": "Text10",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 250.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLapTotal();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLapsColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 40.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 2,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 64.0,
+          "Left": 980.0,
+          "Top": 118.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 240.0,
+          "Name": "Text11",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 250.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLapsToGo();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuLapsColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 110,
+          "RepeatLeftOffset": 0.0,
+          "RepeatTopOffset": 0.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Name": "PitLane",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.EllipseItem, SimHub.Plugins",
+              "FillColor": "#FF3A4759",
+              "EllipseColor": "#00000000",
+              "EllipseThickness": 0.0,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 10.0,
+              "Left": -200.0,
+              "Top": -200.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 10.0,
+              "Name": "Dot12",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 1000.0,
+              "Bindings": {
+                "Left": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitX(repeatindex(), 10);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Left"
+                },
+                "Top": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitY(repeatindex(), 10);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Top"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuHasMap();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 420,
+          "RepeatLeftOffset": 0.0,
+          "RepeatTopOffset": 0.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Name": "TrackEdge",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.EllipseItem, SimHub.Plugins",
+              "FillColor": "#FF243042",
+              "EllipseColor": "#00000000",
+              "EllipseThickness": 0.0,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 26.0,
+              "Left": -200.0,
+              "Top": -200.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 26.0,
+              "Name": "Dot13",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 1000.0,
+              "Bindings": {
+                "Left": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuTrackX(repeatindex(), 26);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Left"
+                },
+                "Top": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuTrackY(repeatindex(), 26);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Top"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuHasMap();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 420,
+          "RepeatLeftOffset": 0.0,
+          "RepeatTopOffset": 0.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Name": "Track",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.EllipseItem, SimHub.Plugins",
+              "FillColor": "#FF6A7B92",
+              "EllipseColor": "#00000000",
+              "EllipseThickness": 0.0,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 14.0,
+              "Left": -200.0,
+              "Top": -200.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 14.0,
+              "Name": "Dot14",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 1000.0,
+              "Bindings": {
+                "Left": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuTrackX(repeatindex(), 14);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Left"
+                },
+                "Top": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuTrackY(repeatindex(), 14);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Top"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuHasMap();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 11,
+          "RepeatLeftOffset": 0.0,
+          "RepeatTopOffset": 0.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Name": "Sector1",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.EllipseItem, SimHub.Plugins",
+              "FillColor": "#FFFF2D2D",
+              "EllipseColor": "#00000000",
+              "EllipseThickness": 0.0,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 7.0,
+              "Left": -200.0,
+              "Top": -200.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 7.0,
+              "Name": "Dot15",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 1000.0,
+              "Bindings": {
+                "Left": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuSecX(1, repeatindex(), 7);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Left"
+                },
+                "Top": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuSecY(1, repeatindex(), 7);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Top"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuSecVisible(1);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 20.0,
+          "Text": "S1",
+          "TextColor": "#FFFF2D2D",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 30.0,
+          "Left": -200.0,
+          "Top": -200.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 50.0,
+          "Name": "Text16",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "Left": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuSecLabelX(1, 50);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Left"
+            },
+            "Top": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuSecLabelY(1, 30);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Top"
+            },
+            "Visible": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuSecVisible(1);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 11,
+          "RepeatLeftOffset": 0.0,
+          "RepeatTopOffset": 0.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Name": "Sector2",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.EllipseItem, SimHub.Plugins",
+              "FillColor": "#FFFF2D2D",
+              "EllipseColor": "#00000000",
+              "EllipseThickness": 0.0,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 7.0,
+              "Left": -200.0,
+              "Top": -200.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 7.0,
+              "Name": "Dot17",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 1000.0,
+              "Bindings": {
+                "Left": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuSecX(2, repeatindex(), 7);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Left"
+                },
+                "Top": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuSecY(2, repeatindex(), 7);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Top"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuSecVisible(2);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 20.0,
+          "Text": "S2",
+          "TextColor": "#FFFF2D2D",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 30.0,
+          "Left": -200.0,
+          "Top": -200.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 50.0,
+          "Name": "Text18",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "Left": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuSecLabelX(2, 50);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Left"
+            },
+            "Top": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuSecLabelY(2, 30);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Top"
+            },
+            "Visible": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuSecVisible(2);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 11,
+          "RepeatLeftOffset": 0.0,
+          "RepeatTopOffset": 0.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Name": "StartFinish",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.EllipseItem, SimHub.Plugins",
+              "FillColor": "#FFFF2D2D",
+              "EllipseColor": "#00000000",
+              "EllipseThickness": 0.0,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 8.0,
+              "Left": -200.0,
+              "Top": -200.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 8.0,
+              "Name": "Dot19",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 1000.0,
+              "Bindings": {
+                "Left": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuSFX(repeatindex(), 8);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Left"
+                },
+                "Top": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuSFY(repeatindex(), 8);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Top"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuSFVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 20.0,
+          "Text": "S/F",
+          "TextColor": "#FFFF2D2D",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 30.0,
+          "Left": -200.0,
+          "Top": -200.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 60.0,
+          "Name": "Text20",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "Left": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuSFLabelX(60);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Left"
+            },
+            "Top": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuSFLabelY(30);"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Top"
+            },
+            "Visible": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuSFVisible();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 60,
+          "RepeatLeftOffset": 0.0,
+          "RepeatTopOffset": 0.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Name": "Cars",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.EllipseItem, SimHub.Plugins",
+              "FillColor": "#00000000",
+              "EllipseColor": "#00000000",
+              "EllipseThickness": 6.0,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 70.0,
+              "Left": -200.0,
+              "Top": -200.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 70.0,
+              "Name": "Dot21",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "Left": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarX(repeatindex(), 70);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Left"
+                },
+                "Top": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarY(repeatindex(), 70);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Top"
+                },
+                "EllipseColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarHalo(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "EllipseColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarVisible(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.EllipseItem, SimHub.Plugins",
+              "FillColor": "#FF8A97A8",
+              "EllipseColor": "#FF0B0F14",
+              "EllipseThickness": 5.0,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 46.0,
+              "Left": -200.0,
+              "Top": -200.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 46.0,
+              "Name": "Dot22",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "Left": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarX(repeatindex(), 46);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Left"
+                },
+                "Top": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarY(repeatindex(), 46);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Top"
+                },
+                "FillColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarColor(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "FillColor"
+                },
+                "EllipseColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarRing(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "EllipseColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarDotVisible(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Segoe UI Symbol",
+              "FontWeight": "Normal",
+              "FontSize": 74.0,
+              "Text": "▲",
+              "TextColor": "#FF0B0F14",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 80.0,
+              "Left": -200.0,
+              "Top": -200.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 80.0,
+              "Name": "Text23",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "Left": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarX(repeatindex(), 80);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Left"
+                },
+                "Top": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarY(repeatindex(), 80);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Top"
+                },
+                "TextColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarLeadEdge(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "TextColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarIsLeader(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                },
+                "Rotation": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarRotation(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Rotation"
+                }
+              },
+              "UseRotation": true,
+              "Rotation": 0.0
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Segoe UI Symbol",
+              "FontWeight": "Normal",
+              "FontSize": 58.0,
+              "Text": "▲",
+              "TextColor": "#FF8A97A8",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 80.0,
+              "Left": -200.0,
+              "Top": -200.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 80.0,
+              "Name": "Text24",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "Left": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarX(repeatindex(), 80);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Left"
+                },
+                "Top": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarY(repeatindex(), 80);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Top"
+                },
+                "TextColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarColor(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "TextColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarIsLeader(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                },
+                "Rotation": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarRotation(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Rotation"
+                }
+              },
+              "UseRotation": true,
+              "Rotation": 0.0
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Segoe UI",
+              "FontWeight": "Bold",
+              "FontSize": 22.0,
+              "Text": "",
+              "TextColor": "#FFFFFFFF",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 46.0,
+              "Left": -200.0,
+              "Top": -200.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 46.0,
+              "Name": "Text25",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "Left": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarX(repeatindex(), 46);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Left"
+                },
+                "Top": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarY(repeatindex(), 46);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Top"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarVisible(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                },
+                "Text": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuCarLabel(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Text"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 5,
+          "RepeatLeftOffset": 250.0,
+          "RepeatTopOffset": 0.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Name": "Legend",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.EllipseItem, SimHub.Plugins",
+              "FillColor": "#FF8A97A8",
+              "EllipseColor": "#00000000",
+              "EllipseThickness": 0.0,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 28.0,
+              "Left": 60.0,
+              "Top": 202.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 28.0,
+              "Name": "Dot26",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "FillColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuLegendColor(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "FillColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuLegendItem(repeatindex()) !== '';"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Segoe UI",
+              "FontWeight": "SemiBold",
+              "FontSize": 26.0,
+              "Text": "",
+              "TextColor": "#FFE8EDF3",
+              "HorizontalAlignment": 0,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 44.0,
+              "Left": 98.0,
+              "Top": 194.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 220.0,
+              "Name": "Text27",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 1000.0,
+              "Bindings": {
+                "Text": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuLegendItem(repeatindex());"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Text"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 220.0,
+          "Left": 1310.0,
+          "Top": 30.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect28",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "AIR TEMP",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1340.0,
+          "Top": 44.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text29",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 72.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 152.0,
+          "Left": 1340.0,
+          "Top": 84.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text30",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Expression": "if(isnull([DataCorePlugin.GameData.AirTemperature]),'–',format([DataCorePlugin.GameData.AirTemperature],'0.0') + ' °C')"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 220.0,
+          "Left": 1726.6666666666667,
+          "Top": 30.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect31",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "TRACK TEMP",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1756.6666666666667,
+          "Top": 44.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text32",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 72.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 152.0,
+          "Left": 1756.6666666666667,
+          "Top": 84.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text33",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "Expression": "if(isnull([DataCorePlugin.GameData.RoadTemperature]),'–',format([DataCorePlugin.GameData.RoadTemperature],'0.0') + ' °C')"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 220.0,
+          "Left": 2143.3333333333335,
+          "Top": 30.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect34",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "BackgroundColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuTrackCardBg();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "BackgroundColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "TRACK",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 2173.3333333333335,
+          "Top": 44.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text35",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 64.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 118.0,
+          "Left": 2173.3333333333335,
+          "Top": 84.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text36",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuTrackText('name');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuTrackColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Normal",
+          "FontSize": 25.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 2173.3333333333335,
+          "Top": 194.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text37",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuTrackText('sub');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 28.0,
+          "Text": "FUEL STRATEGY",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 44.0,
+          "Left": 1310.0,
+          "Top": 270.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 600.0,
+          "Name": "Text38",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 26.0,
+          "Text": "",
+          "TextColor": "#FFF0A050",
+          "HorizontalAlignment": 2,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 44.0,
+          "Left": 1910.0,
+          "Top": 270.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 620.0,
+          "Name": "Text39",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('status');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 240.0,
+          "Left": 1310.0,
+          "Top": 320.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect40",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FFF0A050",
+          "BorderStyle": {
+            "RadiusTopLeft": 4,
+            "RadiusTopRight": 4,
+            "RadiusBottomLeft": 4,
+            "RadiusBottomRight": 4
+          },
+          "Height": 204.0,
+          "Left": 1310.0,
+          "Top": 338.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 8.0,
+          "Name": "Rect41",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "FUEL",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1340.0,
+          "Top": 334.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text42",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 80.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 104.0,
+          "Left": 1340.0,
+          "Top": 370.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text43",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('fuelL');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 36.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 60.0,
+          "Left": 1340.0,
+          "Top": 480.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text44",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('fuelLapsOnly');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 27.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 2,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 60.0,
+          "Left": 1340.0,
+          "Top": 482.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text45",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('fuelPerLap');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 240.0,
+          "Left": 1726.6666666666667,
+          "Top": 320.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect46",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF3FC7B3",
+          "BorderStyle": {
+            "RadiusTopLeft": 4,
+            "RadiusTopRight": 4,
+            "RadiusBottomLeft": 4,
+            "RadiusBottomRight": 4
+          },
+          "Height": 204.0,
+          "Left": 1726.6666666666667,
+          "Top": 338.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 8.0,
+          "Name": "Rect47",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "VIRTUAL ENERGY",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1756.6666666666667,
+          "Top": 334.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text48",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 80.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 104.0,
+          "Left": 1756.6666666666667,
+          "Top": 370.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text49",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('vePctOnly');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 36.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 60.0,
+          "Left": 1756.6666666666667,
+          "Top": 480.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text50",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('veLapsOnly');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 27.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 2,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 60.0,
+          "Left": 1756.6666666666667,
+          "Top": 482.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text51",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('vePerLap');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 64.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 130.0,
+          "Left": 1756.6666666666667,
+          "Top": 384.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text52",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuBigWord('ve');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 240.0,
+          "Left": 2143.3333333333335,
+          "Top": 320.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect53",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "SAVE NEEDED PER LAP",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 2173.3333333333335,
+          "Top": 334.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text54",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 56.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 70.0,
+          "Left": 2173.3333333333335,
+          "Top": 372.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text55",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('saveF');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 56.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 70.0,
+          "Left": 2173.3333333333335,
+          "Top": 432.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text56",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('saveV');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Normal",
+          "FontSize": 24.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 2173.3333333333335,
+          "Top": 506.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text57",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('saveNote');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 70.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 120.0,
+          "Left": 2173.3333333333335,
+          "Top": 380.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text58",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuBigWord('save');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 240.0,
+          "Left": 1310.0,
+          "Top": 590.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect59",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "BackgroundColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuFinishBg();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "BackgroundColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "FUEL AT FINISH",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1340.0,
+          "Top": 604.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text60",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 56.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 70.0,
+          "Left": 1340.0,
+          "Top": 642.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text61",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuFinTop();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuFinishValColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 56.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 70.0,
+          "Left": 1340.0,
+          "Top": 702.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text62",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuFinBottom();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuFinishValColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Normal",
+          "FontSize": 24.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1340.0,
+          "Top": 776.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text63",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('finNote');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 84.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 120.0,
+          "Left": 1340.0,
+          "Top": 646.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text64",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuFinSingle();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuFinishValColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 240.0,
+          "Left": 1726.6666666666667,
+          "Top": 590.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect65",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "POSITION IF PIT NOW",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1756.6666666666667,
+          "Top": 604.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text66",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 56.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 70.0,
+          "Left": 1756.6666666666667,
+          "Top": 642.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text67",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 28.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1756.6666666666667,
+          "Top": 736.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text68",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPitPosText('sub');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Normal",
+          "FontSize": 24.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1756.6666666666667,
+          "Top": 776.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text69",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPitPosText('note');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPitPosNoteColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 84.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 100.0,
+          "Left": 1756.6666666666667,
+          "Top": 640.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text70",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPitPosText('main');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPitPosColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 50.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 140.0,
+          "Left": 1756.6666666666667,
+          "Top": 650.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text71",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 1000.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPitPosSession();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 240.0,
+          "Left": 2143.3333333333335,
+          "Top": 590.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect72",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "POSITION",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 2173.3333333333335,
+          "Top": 604.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text73",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 56.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 70.0,
+          "Left": 2173.3333333333335,
+          "Top": 642.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text74",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 38.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 52.0,
+          "Left": 2173.3333333333335,
+          "Top": 712.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text75",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 96.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 120.0,
+          "Left": 2173.3333333333335,
+          "Top": 642.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text76",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 250.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPosText('class');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 32.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 50.0,
+          "Left": 2173.3333333333335,
+          "Top": 762.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text77",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 250.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPosText('overall');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 210.0,
+          "Left": 1310.0,
+          "Top": 860.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect78",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Bindings": {
+            "BackgroundColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPitCardBg();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "BackgroundColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "PIT LAP",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1340.0,
+          "Top": 874.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text79",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 64.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 108.0,
+          "Left": 1340.0,
+          "Top": 914.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text80",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('pitLap');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPitColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Normal",
+          "FontSize": 25.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1340.0,
+          "Top": 1014.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text81",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('pitLapSub');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 210.0,
+          "Left": 1726.6666666666667,
+          "Top": 860.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect82",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "NEXT STOP",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1756.6666666666667,
+          "Top": 874.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text83",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 56.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 70.0,
+          "Left": 1756.6666666666667,
+          "Top": 912.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text84",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('need');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuNeedColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 30.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1756.6666666666667,
+          "Top": 978.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text85",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('ratioLine');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Normal",
+          "FontSize": 24.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1756.6666666666667,
+          "Top": 1016.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text86",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('needSub');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 22.0,
+          "Text": "",
+          "TextColor": "#FFF0A050",
+          "HorizontalAlignment": 2,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1756.6666666666667,
+          "Top": 876.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text87",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 500.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('needNow');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 210.0,
+          "Left": 2143.3333333333335,
+          "Top": 860.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 386.6666666666667,
+          "Name": "Rect88",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "ESTIMATED PIT TIME",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 2173.3333333333335,
+          "Top": 874.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text89",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 72.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 108.0,
+          "Left": 2173.3333333333335,
+          "Top": 914.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text90",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('pitTime');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Normal",
+          "FontSize": 25.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 2173.3333333333335,
+          "Top": 1014.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 326.6666666666667,
+          "Name": "Text91",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('pitTimeSub');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 28.0,
+          "Text": "LAP TIMES",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 44.0,
+          "Left": 1310.0,
+          "Top": 1090.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 600.0,
+          "Name": "Text92",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 270.0,
+          "Left": 1310.0,
+          "Top": 1140.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 470.0,
+          "Name": "Rect93",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "LAST LAP",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1340.0,
+          "Top": 1154.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 410.0,
+          "Name": "Text94",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 90.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 168.0,
+          "Left": 1340.0,
+          "Top": 1194.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 410.0,
+          "Name": "Text95",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('lastLap');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Normal",
+          "FontSize": 22.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1340.0,
+          "Top": 1354.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 410.0,
+          "Name": "Text96",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuConsistency();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuConsColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF151C26",
+          "BorderStyle": {
+            "RadiusTopLeft": 14,
+            "RadiusTopRight": 14,
+            "RadiusBottomLeft": 14,
+            "RadiusBottomRight": 14
+          },
+          "Height": 270.0,
+          "Left": 1810.0,
+          "Top": 1140.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 720.0,
+          "Name": "Rect97",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "BEST THIS SESSION",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1840.0,
+          "Top": 1154.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 380.0,
+          "Name": "Text98",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 90.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 168.0,
+          "Left": 1840.0,
+          "Top": 1194.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 380.0,
+          "Name": "Text99",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuText('sessionBest');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuBestColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Normal",
+          "FontSize": 25.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 1840.0,
+          "Top": 1354.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 380.0,
+          "Name": "Text100",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuBestGap();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 24.0,
+          "Text": "RATING",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 2260.0,
+          "Top": 1154.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 240.0,
+          "Name": "Text101",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 46.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 60.0,
+          "Left": 2260.0,
+          "Top": 1196.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 240.0,
+          "Name": "Text102",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPaceText('name');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            },
+            "TextColor": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPaceColor();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "TextColor"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 36.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 46.0,
+          "Left": 2260.0,
+          "Top": 1258.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 240.0,
+          "Name": "Text103",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPaceText('next');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "SemiBold",
+          "FontSize": 26.0,
+          "Text": "",
+          "TextColor": "#FFE8EDF3",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 40.0,
+          "Left": 2260.0,
+          "Top": 1302.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 240.0,
+          "Name": "Text104",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPaceText('nextName');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Normal",
+          "FontSize": 22.0,
+          "Text": "",
+          "TextColor": "#FF8A97A8",
+          "HorizontalAlignment": 0,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00FFFFFF",
+          "Height": 36.0,
+          "Left": 2260.0,
+          "Top": 1360.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Width": 240.0,
+          "Name": "Text105",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 200.0,
+          "Bindings": {
+            "Text": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPaceText('sub');"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Text"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 0,
+          "RepeatLeftOffset": 0.0,
+          "RepeatTopOffset": 0.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Name": "TrackFlash",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#00000000",
+              "BorderStyle": {
+                "RadiusTopLeft": 14,
+                "RadiusTopRight": 14,
+                "RadiusBottomLeft": 14,
+                "RadiusBottomRight": 14
+              },
+              "Height": 1440.0,
+              "Left": 0.0,
+              "Top": 0.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 2560.0,
+              "Name": "Rect106",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashColor('#38FFD54A');"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "BackgroundColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashOn();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#00000000",
+              "BorderStyle": {
+                "RadiusTopLeft": 14,
+                "RadiusTopRight": 14,
+                "RadiusBottomLeft": 14,
+                "RadiusBottomRight": 14
+              },
+              "Height": 26.0,
+              "Left": 0.0,
+              "Top": 0.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 2560.0,
+              "Name": "Rect107",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashColor('#FFFFD54A');"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "BackgroundColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashOn();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#00000000",
+              "BorderStyle": {
+                "RadiusTopLeft": 14,
+                "RadiusTopRight": 14,
+                "RadiusBottomLeft": 14,
+                "RadiusBottomRight": 14
+              },
+              "Height": 26.0,
+              "Left": 0.0,
+              "Top": 1414.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 2560.0,
+              "Name": "Rect108",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashColor('#FFFFD54A');"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "BackgroundColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashOn();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#00000000",
+              "BorderStyle": {
+                "RadiusTopLeft": 14,
+                "RadiusTopRight": 14,
+                "RadiusBottomLeft": 14,
+                "RadiusBottomRight": 14
+              },
+              "Height": 1440.0,
+              "Left": 0.0,
+              "Top": 0.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 26.0,
+              "Name": "Rect109",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashColor('#FFFFD54A');"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "BackgroundColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashOn();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#00000000",
+              "BorderStyle": {
+                "RadiusTopLeft": 14,
+                "RadiusTopRight": 14,
+                "RadiusBottomLeft": 14,
+                "RadiusBottomRight": 14
+              },
+              "Height": 1440.0,
+              "Left": 2534.0,
+              "Top": 0.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 26.0,
+              "Name": "Rect110",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashColor('#FFFFD54A');"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "BackgroundColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashOn();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#F5080C10",
+              "BorderStyle": {
+                "RadiusTopLeft": 26,
+                "RadiusTopRight": 26,
+                "RadiusBottomLeft": 26,
+                "RadiusBottomRight": 26
+              },
+              "Height": 220.0,
+              "Left": 330.0,
+              "Top": 600.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1900.0,
+              "Name": "Rect111",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashOn();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Segoe UI",
+              "FontWeight": "Bold",
+              "FontSize": 96.0,
+              "Text": "",
+              "TextColor": "#FFFFD54A",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 220.0,
+              "Left": 330.0,
+              "Top": 600.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1900.0,
+              "Name": "Text112",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 200.0,
+              "Bindings": {
+                "Text": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashText();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Text"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuBoardFlashOn();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            }
+          ],
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuBoardFlashOn();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 0,
+          "RepeatLeftOffset": 0.0,
+          "RepeatTopOffset": 0.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Name": "PitBox",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#FF4F8DFF",
+              "BorderStyle": {
+                "RadiusTopLeft": 34,
+                "RadiusTopRight": 34,
+                "RadiusBottomLeft": 34,
+                "RadiusBottomRight": 34
+              },
+              "Height": 660.0,
+              "Left": 520.0,
+              "Top": 750.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1520.0,
+              "Name": "Rect113",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxColor();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "BackgroundColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#F5080C10",
+              "BorderStyle": {
+                "RadiusTopLeft": 26,
+                "RadiusTopRight": 26,
+                "RadiusBottomLeft": 26,
+                "RadiusBottomRight": 26
+              },
+              "Height": 640.0,
+              "Left": 530.0,
+              "Top": 760.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1500.0,
+              "Name": "Rect115",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Segoe UI",
+              "FontWeight": "Bold",
+              "FontSize": 120.0,
+              "Text": "",
+              "TextColor": "#FF4F8DFF",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 150.0,
+              "Left": 530.0,
+              "Top": 790.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1500.0,
+              "Name": "Text116",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 100.0,
+              "Bindings": {
+                "Text": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxText('title');"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Text"
+                },
+                "TextColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxColor();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "TextColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Segoe UI",
+              "FontWeight": "Bold",
+              "FontSize": 230.0,
+              "Text": "",
+              "TextColor": "#FFE8EDF3",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 290.0,
+              "Left": 530.0,
+              "Top": 960.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1500.0,
+              "Name": "Text117",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 50.0,
+              "Bindings": {
+                "Text": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxText('dist');"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Text"
+                },
+                "TextColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxValueColor();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "TextColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#FF1E2733",
+              "BorderStyle": {
+                "RadiusTopLeft": 12,
+                "RadiusTopRight": 12,
+                "RadiusBottomLeft": 12,
+                "RadiusBottomRight": 12
+              },
+              "Height": 40.0,
+              "Left": 610.0,
+              "Top": 1290.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1340.0,
+              "Name": "Rect118",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#FF4F8DFF",
+              "BorderStyle": {
+                "RadiusTopLeft": 12,
+                "RadiusTopRight": 12,
+                "RadiusBottomLeft": 12,
+                "RadiusBottomRight": 12
+              },
+              "Height": 40.0,
+              "Left": 610.0,
+              "Top": 1290.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1340.0,
+              "Name": "Rect114",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxColor();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "BackgroundColor"
+                },
+                "Width": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxBarW(1340);"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Width"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuPitBoxVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            }
+          ],
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuPitBoxVisible();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 0,
+          "RepeatLeftOffset": 0.0,
+          "RepeatTopOffset": 0.0,
+          "Visible": true,
+          "BlinkPhasisInverted": false,
+          "Name": "FinishMessage",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0.0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#FFFFD54A",
+              "BorderStyle": {
+                "RadiusTopLeft": 34,
+                "RadiusTopRight": 34,
+                "RadiusBottomLeft": 34,
+                "RadiusBottomRight": 34
+              },
+              "Height": 640.0,
+              "Left": 320.0,
+              "Top": 410.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1920.0,
+              "Name": "Rect119",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuFinishMsgColor();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "BackgroundColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuFinishMsgVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "BackgroundColor": "#F5080C10",
+              "BorderStyle": {
+                "RadiusTopLeft": 26,
+                "RadiusTopRight": 26,
+                "RadiusBottomLeft": 26,
+                "RadiusBottomRight": 26
+              },
+              "Height": 620.0,
+              "Left": 330.0,
+              "Top": 420.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1900.0,
+              "Name": "Rect120",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0.0,
+              "Bindings": {
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuFinishMsgVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Segoe UI",
+              "FontWeight": "Bold",
+              "FontSize": 60.0,
+              "Text": "",
+              "TextColor": "#FFFFD54A",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 80.0,
+              "Left": 330.0,
+              "Top": 470.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1900.0,
+              "Name": "Text121",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 200.0,
+              "Bindings": {
+                "Text": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuFinishMsgText('pos');"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Text"
+                },
+                "TextColor": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuFinishMsgColor();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "TextColor"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuFinishMsgVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Segoe UI",
+              "FontWeight": "Bold",
+              "FontSize": 140.0,
+              "Text": "",
+              "TextColor": "#FFE8EDF3",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 210.0,
+              "Left": 330.0,
+              "Top": 580.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1900.0,
+              "Name": "Text122",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 200.0,
+              "Bindings": {
+                "Text": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuFinishMsgText('head');"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Text"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuFinishMsgVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Segoe UI",
+              "FontWeight": "SemiBold",
+              "FontSize": 60.0,
+              "Text": "",
+              "TextColor": "#FF8A97A8",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00FFFFFF",
+              "Height": 110.0,
+              "Left": 330.0,
+              "Top": 840.0,
+              "Visible": true,
+              "BlinkPhasisInverted": false,
+              "Width": 1900.0,
+              "Name": "Text123",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 200.0,
+              "Bindings": {
+                "Text": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuFinishMsgText('sub');"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Text"
+                },
+                "Visible": {
+                  "Formula": {
+                    "JSExt": 3,
+                    "Interpreter": 1,
+                    "Expression": "return lmuFinishMsgVisible();"
+                  },
+                  "Mode": 2,
+                  "TargetPropertyName": "Visible"
+                }
+              }
+            }
+          ],
+          "Bindings": {
+            "Visible": {
+              "Formula": {
+                "JSExt": 3,
+                "Interpreter": 1,
+                "Expression": "return lmuFinishMsgVisible();"
+              },
+              "Mode": 2,
+              "TargetPropertyName": "Visible"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "SnapToGrid": true,
+  "HideLabels": true,
+  "ShowForeground": true,
+  "ForegroundOpacity": 100.0,
+  "ShowBackground": true,
+  "BackgroundOpacity": 100.0,
+  "ShowBoundingRectangles": false,
+  "GridSize": 10,
+  "Images": [],
+  "Metadata": {
+    "ScreenCount": 1.0,
+    "InGameScreensIndexs": [
+      0
+    ],
+    "IdleScreensIndexs": [
+      0
+    ],
+    "MainPreviewIndex": 0,
+    "IsOverlay": false,
+    "OverlaySizeWarning": false,
+    "MetadataVersion": 2.0,
+    "EnableOnDashboardMessaging": false,
+    "PitScreensIndexs": [],
+    "SimHubVersion": "9.11.2",
+    "Category": null,
+    "Title": "Pit Wall",
+    "Description": "Track map with class colours, session, lap times and live fuel strategy for Le Mans Ultimate",
+    "Author": "Pit Wall contributors",
+    "Width": 2560.0,
+    "Height": 1440.0,
+    "DashboardVersion": "1.0.0"
+  },
+  "ShowOnScreenControls": true,
+  "IsOverlay": false,
+  "EnableClickThroughOverlay": true,
+  "EnableOnDashboardMessaging": false,
+  "UseStrictJSIsolation": false,
+  "UseStrictJSIsolationWarning": false
+}

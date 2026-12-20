@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Pit Wall · Fuel Strategy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: pit-wall sheet. Inputs in a narrow left rail, the answer and strategy options in the wide right column; one column on a phone. */
+:root {
+  --bg: #eef1f5; --surface: #ffffff; --sunk: #f5f7fa;
+  --ink: #16202c; --muted: #5a6778; --line: #d5dce5;
+  --accent: #1d5bcc; --accent-ink: #ffffff;
+  --fuel: #c06a12; --ve: #0c8576; --lead: #7a8798; --pit: #16202c;
+  --warn: #9a4a0c; --warn-bg: #fdf1e3; --good: #18713f; --good-bg: #e6f5ec;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --surface: #171f29; --sunk: #121922;
+    --ink: #e6ebf2; --muted: #93a1b3; --line: #2a3542;
+    --accent: #74a7ff; --accent-ink: #0b1220;
+    --fuel: #e69c4c; --ve: #3fc7b3; --lead: #7f8da0; --pit: #e6ebf2;
+    --warn: #f0b072; --warn-bg: #33240f; --good: #63cf93; --good-bg: #12301f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --surface: #171f29; --sunk: #121922;
+  --ink: #e6ebf2; --muted: #93a1b3; --line: #2a3542;
+  --accent: #74a7ff; --accent-ink: #0b1220;
+  --fuel: #e69c4c; --ve: #3fc7b3; --lead: #7f8da0; --pit: #e6ebf2;
+  --warn: #f0b072; --warn-bg: #33240f; --good: #63cf93; --good-bg: #12301f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.45;
+  padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+h1 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+header.top p { margin: 0; color: var(--muted); max-width: 60ch; }
+.grid { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+h2 { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin: 0; text-wrap: balance; }
+
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field label, .field .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+.field small { font-size: 0.74rem; color: var(--muted); }
+input[type="text"], input[type="number"], select {
+  width: 100%; font: inherit; color: var(--ink); background: var(--sunk);
+  border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+input:focus-visible, select:focus-visible, button:focus-visible, .seg label:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ro { display: block; font-weight: 600; font-variant-numeric: tabular-nums; padding: 7px 9px; border: 1px dashed var(--line); border-radius: 7px; }
+.pair { display: flex; gap: 6px; align-items: center; }
+.pair span { color: var(--muted); font-size: 0.8rem; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 0.86rem; }
+.check.wide { grid-column: 1 / -1; }
+.check input { margin-top: 3px; }
+
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--sunk); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { text-align: center; padding: 7px 6px; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 0.88rem; color: var(--muted); }
+.seg label small { display: block; font-weight: 400; font-size: 0.72rem; }
+.seg input:checked + label { background: var(--accent); color: var(--accent-ink); }
+
+button.link { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-size: 0.82rem; cursor: pointer; text-decoration: underline; align-self: flex-start; }
+details summary { cursor: pointer; font-size: 0.84rem; color: var(--accent); }
+.helper { margin-top: 10px; }
+.livehead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
+.livehead span { font-size: 0.84rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 6px; }
+.dot.off { background: var(--warn); }
+button.act { align-self: flex-start; font: inherit; font-size: 0.86rem; font-weight: 500; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.choose { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.choose > span { font-size: 0.8rem; color: var(--muted); margin-right: 4px; }
+.choose button { font: inherit; font-size: 0.84rem; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--line); background: var(--sunk); color: var(--ink); cursor: pointer; text-align: left; }
+.choose button small { display: block; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.choose button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.choose button.on small { color: var(--accent-ink); }
+.choose button:disabled { opacity: 0.5; cursor: default; }
+.note.alert { background: var(--warn-bg); color: var(--warn); border: 2px solid var(--warn); font-size: 0.95rem; }
+.example-note { font-size: 0.82rem; color: var(--warn); background: var(--warn-bg); border-radius: 7px; padding: 7px 10px; }
+
+.headline { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat .k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.stat .v { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat .s { font-size: 0.8rem; color: var(--muted); }
+
+.note { border-radius: 8px; padding: 9px 12px; font-size: 0.88rem; }
+.note.warn { background: var(--warn-bg); color: var(--warn); }
+.note.good { background: var(--good-bg); color: var(--good); }
+.note.plain { background: var(--sunk); color: var(--ink); }
+.note b { font-weight: 600; }
+
+.bars { display: flex; flex-direction: column; gap: 8px; }
+.barrow { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 0.8rem; color: var(--muted); }
+.track { position: relative; height: 26px; background: var(--sunk); border-radius: 5px; overflow: hidden; }
+.seg-stint { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; color: var(--surface); font-size: 0.74rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow: hidden; white-space: nowrap; }
+.seg-stint.me-fuel { background: var(--fuel); }
+.seg-stint.me-ve { background: var(--ve); }
+.seg-stint.lead { background: var(--lead); }
+.flagline { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--pit); }
+.axis { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; font-size: 0.74rem; color: var(--muted); }
+.axis div { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+
+.strats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 16px; }
+.strat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.strat.best { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.strat-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.pill { font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+.pill.best { background: var(--accent); color: var(--accent-ink); }
+.pill.cost { background: var(--sunk); color: var(--muted); border: 1px solid var(--line); }
+.strat p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+.mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+.mini .stat .v { font-size: 1.2rem; }
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 500; color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }
+tr:last-child td { border-bottom: 0; }
+td .sub { color: var(--muted); }
+ul.plain { margin: 0; padding-left: 18px; font-size: 0.86rem; display: flex; flex-direction: column; gap: 4px; }
+.histrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.histrow select { width: auto; max-width: 100%; flex: 1 1 260px; }
+.histtable td.dim, .histtable .dim { color: var(--muted); }
+.foot { font-size: 0.8rem; color: var(--muted); max-width: 75ch; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Pit Wall · Fuel Strategy</h1>
+    <p>Enter the race length, your practice numbers and the leader's pace. The plan updates as you type.</p>
+  </header>
+
+  <div class="grid">
+    <div class="col">
+      <div class="example-note" id="exampleNote">Example numbers are loaded. Replace them with your own.</div>
+
+      <section class="panel">
+        <h2>Car type</h2>
+        <div class="seg" role="radiogroup" aria-label="Car type">
+          <input type="radio" name="mode" id="modeFuel" value="fuel"><label for="modeFuel">Fuel only<small>LMP2, LMP3, GTE</small></label>
+          <input type="radio" name="mode" id="modeVe" value="ve"><label for="modeVe">Fuel + Virtual Energy<small>Hypercar, LMGT3</small></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Race</h2>
+        <div class="fields">
+          <div class="field wide">
+            <span class="lbl">Scheduled race duration</span>
+            <div class="pair">
+              <input type="number" id="durH" min="0" max="24" step="1" aria-label="Hours"><span>h</span>
+              <input type="number" id="durM" min="0" max="59" step="1" aria-label="Minutes"><span>min</span>
+            </div>
+            <small id="durHint" hidden></small>
+          </div>
+          <div class="field">
+            <label for="myLap">Your race pace</label>
+            <input type="text" id="myLap" inputmode="decimal" placeholder="1:38.5">
+            <small>m:ss.s, at the fuel load set under Fuel weight</small>
+          </div>
+          <div class="field">
+            <label for="leadLap">Leader's race pace</label>
+            <input type="text" id="leadLap" inputmode="decimal" placeholder="1:37.0">
+            <small>Overall leader, any class</small>
+          </div>
+          <div class="field wide">
+            <label for="leadStint">Leader's stint length (laps)</label>
+            <input type="number" id="leadStint" min="1" step="1" placeholder="same as yours">
+            <small>Leave empty if the leader is in your class.</small>
+          </div>
+          <div class="field wide">
+            <label for="startLoss">Standing start: lap 1 slower by (s)</label>
+            <input type="number" id="startLoss" min="0" max="60" step="0.5">
+            <small>Launch from the grid and lap-1 traffic, for you and the leader. 0 switches it off.</small>
+          </div>
+          <label class="check wide" for="formation"><input type="checkbox" id="formation"><span>Formation lap before the start</span></label>
+          <div class="field">
+            <label for="formL">Formation lap fuel (L)</label>
+            <input type="number" id="formL" min="0" step="0.05" placeholder="a quarter lap">
+            <small>Filled in from your races here once measured</small>
+          </div>
+          <div class="field">
+            <label for="lap1L">Extra fuel on lap 1 (L)</label>
+            <input type="number" id="lap1L" min="0" step="0.05" placeholder="a tenth of a lap">
+            <small>The start uses a little more than a normal lap</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Consumption per lap</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="fuelP">Fuel in practice (L)</label>
+            <input type="number" id="fuelP" min="0" step="0.01">
+          </div>
+          <div class="field">
+            <label for="fuelQ">Fuel in qualifying (L)</label>
+            <input type="number" id="fuelQ" min="0" step="0.01" placeholder="optional">
+          </div>
+          <div class="field ve-only">
+            <label for="veP">Energy in practice (%)</label>
+            <input type="number" id="veP" min="0" step="0.01">
+          </div>
+          <div class="field ve-only">
+            <label for="veQ">Energy in qualifying (%)</label>
+            <input type="number" id="veQ" min="0" step="0.01" placeholder="optional">
+          </div>
+          <div class="field ve-only">
+            <span class="lbl">Fuel ratio used</span>
+            <output class="ro" id="ratioOut" for="fuelP veP">–</output>
+            <small>Your real consumption, L per 1% energy</small>
+          </div>
+          <div class="field ve-only">
+            <label for="ratio">Ratio in car setup</label>
+            <input type="number" id="ratio" min="0" step="0.01" placeholder="not checked">
+            <small>Only checked against yours, never used</small>
+          </div>
+          <div class="field wide">
+            <label for="useFrom">Plan with</label>
+            <select id="useFrom">
+              <option value="practice">Practice number</option>
+              <option value="quali">Qualifying number</option>
+              <option value="avg">Average of both</option>
+              <option value="max">Higher of the two (safest)</option>
+            </select>
+            <small>Read these from TinyPedal's fuel and virtual energy widgets or the in-game MFD.</small>
+          </div>
+          <div class="field wide">
+            <label for="margin">Race margin over that number (%)</label>
+            <input type="number" id="margin" min="0" max="20" step="0.5">
+            <small>Race laps in traffic burn more than clean practice laps. Added to fuel and energy, the ratio stays the same.</small>
+          </div>
+          <div class="field">
+            <label for="tank">Fuel tank (L)</label>
+            <input type="number" id="tank" min="1" step="0.5">
+          </div>
+          <div class="field">
+            <label for="reserve">Reserve at finish (laps)</label>
+            <input type="number" id="reserve" min="0" step="0.1">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Fuel weight</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="wPer10">Lap time cost (s per 10 L)</label>
+            <input type="number" id="wPer10" min="0" max="2" step="0.01">
+            <small>0 switches it off</small>
+          </div>
+          <div class="field">
+            <label for="refFuel">Fuel at your race pace (L)</label>
+            <input type="number" id="refFuel" min="0" step="1" placeholder="race average">
+            <small>On board when you set that pace. Empty: your pace is your average over the race</small>
+          </div>
+        </div>
+        <details id="helper">
+          <summary>Work it out from two laps</summary>
+          <div class="fields helper">
+            <div class="field"><label for="hFuelA">Heavy lap: fuel (L)</label><input type="number" id="hFuelA" min="0" step="0.1"></div>
+            <div class="field"><label for="hLapA">Heavy lap: time</label><input type="text" id="hLapA" inputmode="decimal" placeholder="2:04.1"></div>
+            <div class="field"><label for="hFuelB">Light lap: fuel (L)</label><input type="number" id="hFuelB" min="0" step="0.1"></div>
+            <div class="field"><label for="hLapB">Light lap: time</label><input type="text" id="hLapB" inputmode="decimal" placeholder="2:02.9"></div>
+            <div class="field wide"><small id="helperOut">Use two clean laps on similar tyres, one with a heavy tank and one near empty.</small>
+            <button class="link" id="helperUse" type="button" hidden>Use this value</button></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel">
+        <h2>Pit stop</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="pitLoss">Pit lane time loss (s)</label>
+            <input type="number" id="pitLoss" min="0" step="0.5">
+            <small>Drive-through vs staying out</small>
+          </div>
+          <div class="field">
+            <label for="fillTime">Empty-to-full refuel (s)</label>
+            <input type="number" id="fillTime" min="0" step="0.5">
+            <small>Time one in practice</small>
+          </div>
+          <div class="field">
+            <label for="svc">Tyres and other work (s)</label>
+            <input type="number" id="svc" min="0" step="0.5">
+          </div>
+          <div class="field">
+            <label for="svcMode">That work happens</label>
+            <select id="svcMode">
+              <option value="max">During refuelling</option>
+              <option value="add">After refuelling</option>
+            </select>
+          </div>
+        </div>
+        <button class="link" id="resetBtn" type="button">Reset to example numbers</button>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel" id="livePanel" hidden></section>
+      <section class="panel" id="histPanel" hidden></section>
+      <div class="col" id="results" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const DEFAULTS = { mode: "ve", durH: 1, durM: 30, myLap: "2:03.5", leadLap: "2:02.2", leadStint: "", formation: true, formL: "", lap1L: "", startLoss: 7, margin: 1,
+  fuelP: 3.42, fuelQ: 3.6, veP: 4.1, veQ: 4.35, ratio: "", useFrom: "practice", tank: 100, reserve: 0.5,
+  pitLoss: 28, fillTime: 40, svc: 0, svcMode: "max",
+  wPer10: 0.3, refFuel: "", hFuelA: "", hLapA: "", hFuelB: "", hLapB: "" };
+const KEY = "lmu-fuel-strategy-v1";
+const $ = id => document.getElementById(id);
+const FIELDS = ["durH","durM","startLoss","formL","lap1L","myLap","leadLap","leadStint","fuelP","fuelQ","veP","veQ","ratio","useFrom","margin","tank","reserve","pitLoss","fillTime","svc","svcMode","wPer10","refFuel","hFuelA","hLapA","hFuelB","hLapB"];
+
+/* ---------- parsing and formatting ---------- */
+function parseLap(str) {
+  const s = String(str || "").trim().replace(",", ".");
+  if (!s) return NaN;
+  const m = s.match(/^(\d+):(\d{1,2}(?:\.\d+)?)$/);
+  if (m) return (+m[1]) * 60 + (+m[2]);
+  return /^\d+(\.\d+)?$/.test(s) ? +s : NaN;
+}
+function clock(sec) {
+  sec = Math.max(0, Math.round(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function mmss(sec) {
+  sec = Math.max(0, sec);
+  const m = Math.floor(sec / 60), s = sec - m * 60;
+  return m + ":" + (s < 9.95 ? "0" : "") + s.toFixed(1);
+}
+const ceil1 = x => Math.ceil(x * 10 - 1e-6) / 10;
+
+/* ---------- strategy maths (all amounts in "laps of fuel") ---------- */
+function stopTime(addLaps, P) {
+  const refuel = addLaps > 0 ? (addLaps / P.capL) * P.fillTime : 0;
+  return P.pitLoss + (P.svcMode === "add" ? refuel + P.svc : Math.max(refuel, P.svc));
+}
+// Fill to the brim at every stop; the last stop adds only what the finish needs.
+function planFull(M, P) {
+  const eps = 1e-9, st = [];
+  let tank = Math.min(P.capL, M + P.f + P.r), add = tank, stop = 0, done = 0, first = true;
+  for (let g = 0; g < 600; g++) {
+    const avail = tank - (first ? P.f : 0), remaining = M - done;
+    if (avail + eps >= remaining + P.r) { st.push({ laps: remaining, fill: tank, add, stop }); return st; }
+    const n = Math.min(Math.floor(avail + eps), remaining - 1);
+    if (n < 1) return null;
+    st.push({ laps: n, fill: tank, add, stop });
+    tank = avail - n; done += n; first = false;
+    const target = Math.min(P.capL, (M - done) + P.r);
+    add = target - tank; tank = target; stop = stopTime(add, P);
+  }
+  return null;
+}
+// Same number of stops, laps split evenly, each stop adds one stint of fuel.
+function planEqual(M, P) {
+  const full = planFull(M, P);
+  if (!full) return null;
+  for (let k = full.length; k <= full.length + 3; k++) {
+    const base = Math.floor(M / k), extra = M % k;
+    if (base < 1) return null;
+    const laps = Array.from({ length: k }, (_, i) => base + (i >= k - extra ? 1 : 0));
+    if (laps.every((n, i) => n + P.r + (i === 0 ? P.f : 0) <= P.capL + 1e-9)) {
+      return laps.map((n, i) => i === 0
+        ? { laps: n, fill: n + P.f + P.r, add: n + P.f + P.r, stop: 0 }
+        : { laps: n, fill: n + P.r, add: n, stop: stopTime(n, P) });
+    }
+  }
+  return null;
+}
+const pitTotal = plan => plan.reduce((a, s) => a + s.stop, 0);
+// Litres actually on board for a fill given in laps of fuel (the fuel ratio can load more than needed).
+function litresFor(fill, P) {
+  if (!P.ve) return fill * P.fuelC;
+  return Math.min(P.tank, Math.max(fill * P.fuelC, Math.min(100, fill * P.veC) * P.ratio));
+}
+// Lap time grows by P.k seconds for every litre above the reference load.
+// With no reference load entered, the pace you entered is your average over the race (lap-weighted average load),
+// so heavier laps are slower and lighter ones faster around it, and the total matches your pace.
+function annotate(plan, P) {
+  let refL = P.refL;
+  if (!(refL >= 0)) {
+    let ll = 0, n = 0;
+    plan.forEach((s, i) => { const sl = litresFor(s.fill, P) - (i === 0 ? P.f * P.fuelC : 0); ll += s.laps * (sl - s.laps * P.fuelC / 2); n += s.laps; });
+    refL = n > 0 ? ll / n : 0;
+  }
+  plan.forEach((s, i) => {
+    const startL = litresFor(s.fill, P) - (i === 0 ? P.f * P.fuelC : 0);
+    const avgL = startL - s.laps * P.fuelC / 2;
+    s.avgL = avgL; s.avgLap = P.pace + P.k * (avgL - refL);
+    const st = i === 0 ? (P.start || 0) : 0;   // standing start costs time on lap 1 only
+    s.drive = s.laps * s.avgLap + st; s.ll = s.laps * avgL;
+    s.lap = j => P.pace + P.k * (startL - (j + 0.5) * P.fuelC - refL) + (j === 0 ? st : 0);
+  });
+  return plan;
+}
+const raceTime = plan => plan.reduce((a, s) => a + s.drive + s.stop, 0);
+const driveTotal = plan => plan.reduce((a, s) => a + s.drive, 0);
+const litreLaps = plan => plan.reduce((a, s) => a + s.ll, 0);
+// Smallest lap count whose finish comes at or after the flag time.
+function solve(planFn, P, flagTime) {
+  for (let M = 1; M <= 4000; M++) {
+    const plan = planFn(M, P);
+    if (!plan) return null;
+    const t = raceTime(annotate(plan, P));
+    if (t >= flagTime) return { M, plan, time: t };
+  }
+  return null;
+}
+function timeline(plan) {
+  const cum = [0]; let t = 0;
+  for (const s of plan) for (let i = 0; i < s.laps; i++) { t += s.lap(i) + (i === 0 ? s.stop : 0); cum.push(t); }
+  return cum;
+}
+function lappings(myCum, leadCum, until) {
+  const ev = []; let i = 0, j = 0, next = 1;
+  const dist = (cum, k, t) => k >= cum.length - 1 ? cum.length - 1 : k + (t - cum[k]) / (cum[k + 1] - cum[k]);
+  for (let t = 1; t <= until; t++) {
+    while (i < myCum.length - 1 && myCum[i + 1] <= t) i++;
+    while (j < leadCum.length - 1 && leadCum[j + 1] <= t) j++;
+    const dm = dist(myCum, i, t), gap = dist(leadCum, j, t) - dm;
+    if (gap >= next) { ev.push({ t, lap: Math.floor(dm) + 1, n: next }); next++; }
+  }
+  return ev;
+}
+function pick(p, q, how) {
+  const hp = p > 0, hq = q > 0;
+  if (!hp && !hq) return NaN;
+  if (!hq) return p; if (!hp) return q;
+  return how === "quali" ? q : how === "avg" ? (p + q) / 2 : how === "max" ? Math.max(p, q) : p;
+}
+
+function compute(inp) {
+  const err = m => ({ error: m });
+  const T = (inp.durH || 0) * 3600 + (inp.durM || 0) * 60;
+  if (!(T > 0)) return err("Enter the race duration.");
+  const pace = parseLap(inp.myLap), leadPace = parseLap(inp.leadLap);
+  if (!(pace > 0)) return err("Enter your race pace as m:ss.s, for example 1:38.5.");
+  if (!(leadPace > 0)) return err("Enter the leader's race pace as m:ss.s.");
+  const ve = inp.mode === "ve";
+  const mg = 1 + Math.min(20, Math.max(0, inp.margin || 0)) / 100;   // race margin over the measured number
+  const fuelC = pick(inp.fuelP, inp.fuelQ, inp.useFrom) * mg;
+  if (!(fuelC > 0)) return err("Enter fuel used per lap.");
+  if (!(inp.tank > 0)) return err("Enter the fuel tank size.");
+  const veC = ve ? pick(inp.veP, inp.veQ, inp.useFrom) * mg : NaN;
+  if (ve && !(veC > 0)) return err("Enter virtual energy used per lap.");
+  // Fuel ratio: litres per 1% of energy, always taken from your real consumption, never from the car setup.
+  const natural = ve ? fuelC / veC : NaN;
+  const ratio = ve ? ratioUp(natural) : NaN;   // your consumption, rounded up to the setup's 0.01 steps
+  const setupRatio = ve && inp.ratio > 0 ? inp.ratio : NaN;
+  const fuelAtFull = ve ? Math.min(inp.tank, 100 * ratio) : inp.tank;   // fuel on board at 100% energy
+  const capFuel = fuelAtFull / fuelC, capVE = ve ? 100 / veC : Infinity;
+  const capL = Math.min(capFuel, capVE);
+  // Fuel before and at the start, in laps of fuel: what the formation lap really burns (measured, or a quarter
+  // lap) and the extra used on lap 1 (measured, or a tenth of a lap). Not a full lap: that overstated the load.
+  const formL = inp.formation ? (inp.formL > 0 ? inp.formL : 0.25 * fuelC) : 0, lap1L = inp.lap1L >= 0 ? inp.lap1L : 0.1 * fuelC;
+  const P = { capL, f: (formL + lap1L) / fuelC, formL, lap1L, r: Math.max(0, inp.reserve || 0), pitLoss: Math.max(0, inp.pitLoss || 0),
+    fillTime: Math.max(0, inp.fillTime || 0), svc: Math.max(0, inp.svc || 0), svcMode: inp.svcMode,
+    pace, k: Math.min(2, Math.max(0, inp.wPer10 || 0)) / 10, refL: inp.refFuel >= 0 ? inp.refFuel : NaN,
+    ve, fuelC, veC, ratio, tank: inp.tank, start: Math.min(60, Math.max(0, inp.startLoss || 0)) };
+  if (capL - P.f - P.r < 1) return err("A full tank does not cover one racing lap with these numbers. Check consumption and tank size.");
+  const PL = Object.assign({}, P, { capL: inp.leadStint > 0 ? inp.leadStint + P.f : capL, r: 0, pace: leadPace, k: 0 });
+
+  const lead = solve(planFull, PL, T);
+  if (!lead) return err("Could not build the leader's race. Check the leader's stint length.");
+  const leadCum = timeline(lead.plan);
+
+  function run(planFn) {
+    const own = solve(planFn, P, T);
+    if (!own) return null;
+    const iLead = own.M > lead.M || (own.M === lead.M && own.time < lead.time);
+    const res = iLead ? own : solve(planFn, P, lead.time);
+    if (!res) return null;
+    const flag = iLead ? T : lead.time;
+    res.iLead = iLead; res.flag = flag; res.pit = pitTotal(res.plan);
+    res.spare = res.time - flag;                       // how far past the flag you cross
+    res.cum = timeline(res.plan);
+    res.lapped = iLead ? [] : lappings(res.cum, leadCum, Math.min(lead.time, res.time));
+    return res;
+  }
+  const full = run(planFull), equal = run(planEqual);
+  if (!full) return err("Could not build a race plan with these numbers.");
+
+  // Fuel saving: same laps as the full-tank plan with one stop fewer.
+  let save = null;
+  const stops = full.plan.length - 1;
+  if (stops >= 1) {
+    const k = stops, M = full.M, ratio = (capL * k) / (M + P.f + P.r);
+    if (ratio < 1 && ratio >= 0.85) {
+      const base = Math.floor(M / k), extra = M % k;
+      const laps = Array.from({ length: k }, (_, i) => base + (i >= k - extra ? 1 : 0));
+      const plan = laps.map((n, i) => {
+        const add = i === 0 ? capL : (laps[i - 1] + (i === 1 ? P.f : 0)) * ratio;
+        return { laps: n, fill: capL, add, stop: i === 0 ? 0 : stopTime(add, P) };
+      });
+      annotate(plan, Object.assign({}, P, { fuelC: fuelC * ratio, veC: veC * ratio }));
+      const gain = full.time - raceTime(plan);
+      save = { plan, M, ratio, gain, perLap: gain / M, pit: pitTotal(plan) };
+    }
+  }
+  return { T, pace, leadPace, ve, fuelC, veC, capFuel, capVE, capL, P, lead, leadCum, full, equal, save, tank: inp.tank, mg, natural, ratio, setupRatio, fuelAtFull, inp,
+    limit: ve ? (capVE <= capFuel ? "energy" : "fuel") : "fuel" };
+}
+
+/* ---------- rendering ---------- */
+// What the first load covers. Energy cars: in % of energy (what you set in the pit menu), fuel in brackets;
+// formation and lap 1 extras are measured in litres and turned into energy at your per-lap ratio.
+function coverTxt(R, s0, withReserve) {
+  const P = R.P, res = withReserve && P.r > 0;
+  if (R.ve) {
+    const e = L => L / R.fuelC * R.veC;
+    return s0.laps + " laps × " + R.veC.toFixed(2) + "%" + (P.formL > 0 ? " + formation lap " + e(P.formL).toFixed(1) + "%" : "") +
+      " + lap 1 extra " + e(P.lap1L).toFixed(1) + "%" + (res ? " + reserve " + P.r + " lap" + (P.r === 1 ? "" : "s") + " (" + (P.r * R.veC).toFixed(1) + "%)" : "") +
+      " <span class=\"sub\">(fuel: " + R.fuelC.toFixed(2) + " L per lap)</span>";
+  }
+  return s0.laps + " laps × " + R.fuelC.toFixed(2) + " L" + (P.formL > 0 ? " + formation lap " + P.formL.toFixed(2) + " L" : "") +
+    " + lap 1 extra " + P.lap1L.toFixed(2) + " L" + (res ? " + reserve " + P.r + " lap" + (P.r === 1 ? "" : "s") + " (" + (P.r * R.fuelC).toFixed(1) + " L)" : "");
+}
+function amount(R, laps, isFill) {
+  if (!R.ve) return Math.min(R.tank, ceil1(laps * R.fuelC)).toFixed(1) + " L";
+  // Energy to set in the pit menu: enough for the laps, and enough that the ratio brings the fuel along.
+  const e = Math.min(100, Math.ceil(Math.max(laps * R.veC, laps * R.fuelC / R.ratio) - 1e-6));
+  const fuel = Math.min(R.tank, ceil1(Math.max(laps * R.fuelC, Math.min(100, laps * R.veC) * R.ratio)));
+  return e + "% <span class=\"sub\">· " + fuel.toFixed(1) + " L</span>";
+}
+function lapfmt(sec) { const m = Math.floor(sec / 60), s = sec - m * 60; return m + ":" + (s < 9.995 ? "0" : "") + s.toFixed(2); }
+function stintTable(R, plan) {
+  const w = R.P.k > 0;
+  const rows = plan.map((s, i) => "<tr><td>" + (i + 1) + "</td><td>" + s.laps + "</td>" + (w ? "<td>" + lapfmt(s.avgLap) + "</td>" : "") + "<td>" + amount(R, s.fill) + "</td><td>" +
+    (i === 0 ? "<span class=\"sub\">start</span>" : "+" + amount(R, s.add)) + "</td><td>" + (i === 0 ? "<span class=\"sub\">–</span>" : s.stop.toFixed(1) + " s") + "</td></tr>").join("");
+  return "<div class=\"tablebox\"><table><thead><tr><th>Stint</th><th>Laps</th>" + (w ? "<th>Avg lap</th>" : "") + "<th>" + "On board" +
+    "</th><th>Added</th><th>Stop</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+}
+function bar(plan, pace, scale, cls) {
+  let t = 0, html = "";
+  for (const s of plan) {
+    t += s.stop;
+    const w = s.drive;
+    html += "<div class=\"seg-stint " + cls + "\" style=\"left:" + (t / scale * 100).toFixed(3) + "%;width:" + (w / scale * 100).toFixed(3) + "%\">" + s.laps + "</div>";
+    t += w;
+  }
+  return html;
+}
+function stratCard(R, res, title, text, best, deltaTxt) {
+  const stops = res.plan.length - 1;
+  return "<article class=\"strat" + (best ? " best" : "") + "\"><div class=\"strat-head\"><h3>" + title + "</h3>" +
+    (best ? "<span class=\"pill best\">Fastest on paper</span>" : (deltaTxt ? "<span class=\"pill cost\">" + deltaTxt + "</span>" : "")) + "</div>" +
+    "<p>" + text + "</p>" +
+    "<div class=\"mini\"><div class=\"stat\"><span class=\"k\">Stops</span><span class=\"v\">" + stops + "</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">Time in pits</span><span class=\"v\">" + mmss(res.pit) + "</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">Race laps</span><span class=\"v\">" + res.M + "</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">Avg lap</span><span class=\"v\">" + lapfmt(driveTotal(res.plan) / res.M) + "</span></div></div>" +
+    stintTable(R, res.plan) + "</article>";
+}
+function render(R) {
+  const out = $("results");
+  if (R.error) { out.innerHTML = "<section class=\"panel\"><div class=\"note warn\">" + R.error + "</div></section>"; return; }
+  const { full, equal, lead, save } = R;
+  const better = (a, b) => a.M !== b.M ? a.M > b.M : a.time <= b.time + 0.05;
+  const bestIsFull = !equal || better(full, equal);
+  const best = bestIsFull ? full : equal;
+  const unit = R.ve ? "energy" : "fuel";
+  const down = lead.M - best.M;
+  const totalNeed = best.M + R.P.f + R.P.r;
+  let h = "";
+
+  // Race start: what to put in the car (with the race forecast first when the game gives one)
+  const wxNote = (typeof LIVE !== "undefined" && LIVE.wx) ? forecastHtml(LIVE.wx, R) : "";
+  const i = R.inp, hasQ = i.fuelQ > 0 && (!R.ve || i.veQ > 0), hasP = i.fuelP > 0 && (!R.ve || i.veP > 0);
+  const useTxt = how => { const f = pick(i.fuelP, i.fuelQ, how), e = R.ve ? pick(i.veP, i.veQ, how) : NaN; return f > 0 ? f.toFixed(2) + " L" + (e > 0 ? " · " + e.toFixed(2) + "%" : "") : "no data"; };
+  const opt = (how, label, ok) => "<button type=\"button\" data-use=\"" + how + "\"" + (i.useFrom === how ? " class=\"on\"" : "") + (ok ? "" : " disabled") + ">" + label + "<small>" + (ok ? useTxt(how) : "no data") + "</small></button>";
+  const s0 = best.plan[0], other = bestIsFull ? equal : full;
+  h += "<section class=\"panel\"><h2>Race start</h2>" + wxNote +
+    "<div class=\"choose\"><span>Consumption from</span>" + opt("practice", "Practice", hasP) + opt("quali", "Qualifying", hasQ) + opt("avg", "Average", hasP && hasQ) + opt("max", "Higher of the two", hasP && hasQ) + "</div>" +
+    "<div class=\"headline\">" +
+    "<div class=\"stat\"><span class=\"k\">First stint load</span><span class=\"v\">" + (R.ve ? Math.min(100, Math.ceil(Math.max(s0.fill * R.veC, s0.fill * R.fuelC / R.ratio) - 1e-6)) + "%" : Math.min(R.tank, ceil1(s0.fill * R.fuelC)).toFixed(1) + " L") + "</span><span class=\"s\">" + (R.ve ? Math.min(R.tank, ceil1(Math.max(s0.fill * R.fuelC, Math.min(100, Math.ceil(Math.max(s0.fill * R.veC, s0.fill * R.fuelC / R.ratio) - 1e-6)) * R.ratio))).toFixed(1) + " L of fuel" : "of " + R.tank + " L tank") + "</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">First stint</span><span class=\"v\">" + s0.laps + "</span><span class=\"s\">laps" + (best.plan.length > 1 ? ", then pit" : ", no stop") + "</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">Race laps</span><span class=\"v\">" + best.M + "</span><span class=\"s\">leader " + lead.M + "</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">Race duration</span><span class=\"v\">" + clock(best.time) + "</span><span class=\"s\">scheduled " + clock(R.T) + "</span></div>" +
+    (R.ve ? "<div class=\"stat\"><span class=\"k\">Fuel ratio</span><span class=\"v\">" + R.ratio.toFixed(2) + "</span><span class=\"s\">from your consumption</span></div>" : "") +
+    "</div>";
+  h += "<div class=\"note plain\">" + (best.plan.length === 1 ? "No stop is needed, so this load is the whole race" : "This load is for <b>" + (bestIsFull ? "full tanks, short last fill" : "equal stints") + "</b>, the faster plan") + (best.plan.length > 1 && other && other.plan[0] ? ". For " + (bestIsFull ? "equal stints" : "full tanks") + " start with " + amount(R, other.plan[0].fill) + " and run " + other.plan[0].laps + " laps" : "") + ". It covers " + coverTxt(R, s0, best.plan.length === 1) + "." +
+    (R.mg > 1 ? " Planned at <b>" + (R.ve ? R.veC.toFixed(2) + "% · " + R.fuelC.toFixed(2) + " L" : R.fuelC.toFixed(2) + " L") + "</b> per lap, " + ((R.mg - 1) * 100).toFixed(1).replace(/\.0$/, "") + "% over the chosen number." : "") +
+    (R.P.start > 0 ? " Lap 1 is planned " + R.P.start.toFixed(1).replace(/\.0$/, "") + " s slower for the standing start." : "") + "</div>";
+  if (R.ve) {
+    const burn = "You burn " + R.natural.toFixed(3) + " L of fuel per 1% energy";
+    if (100 * R.ratio > R.tank + 1e-6) {
+      h += "<div class=\"note warn\">" + burn + ". <b>Your " + R.tank + " L tank runs dry before the energy does</b>, so fuel sets the stint length.</div>";
+    } else if (!(R.setupRatio > 0)) {
+      h += "<div class=\"note plain\">" + burn + ", so the plan uses a fuel ratio of <b>" + R.ratio.toFixed(2) + "</b>. Enter your car setup's ratio on the left to have it checked.</div>";
+    } else if (Math.abs(R.setupRatio - R.ratio) > 0.005) {
+      const d = (R.setupRatio - R.ratio) * 100;
+      h += "<div class=\"note alert\"><b>Update your car setup: fuel ratio " + R.setupRatio.toFixed(2) + " → " + R.ratio.toFixed(2) + ".</b> " + burn + ". " + (d < 0 ? "At " + R.setupRatio.toFixed(2) + " the fuel runs out before the energy, about " + Math.abs(d).toFixed(1) + " L short on a full stint." : "At " + R.setupRatio.toFixed(2) + " you carry about " + d.toFixed(1) + " L of fuel you never burn on a full stint.") + "</div>";
+    } else {
+      h += "<div class=\"note good\">Your car setup's fuel ratio of " + R.setupRatio.toFixed(2) + " matches your consumption (" + burn.replace("You burn ", "") + ").</div>";
+    }
+  }
+  h += "</section>";
+
+  // Headline
+  h += "<section class=\"panel\"><h2>Expected race</h2><div class=\"headline\">" +
+    "<div class=\"stat\"><span class=\"k\">Your laps</span><span class=\"v\">" + best.M + "</span><span class=\"s\">" + (best.iLead ? "you take the flag first" : down > 0 ? down + " lap" + (down > 1 ? "s" : "") + " down" : "on the lead lap") + "</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">Leader's laps</span><span class=\"v\">" + lead.M + "</span><span class=\"s\">flag at " + clock(lead.time) + "</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">Your stops</span><span class=\"v\">" + (best.plan.length - 1) + "</span><span class=\"s\">" + mmss(best.pit) + " in the pits</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">Max stint</span><span class=\"v\">" + Math.floor(R.capL + 1e-9) + "</span><span class=\"s\">laps, limited by " + R.limit + "</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">Race total</span><span class=\"v\">" + (R.ve ? Math.ceil(totalNeed * R.veC) + "%" : ceil1(totalNeed * R.fuelC).toFixed(1) + " L") + "</span><span class=\"s\">" + (R.ve ? ceil1(totalNeed * R.fuelC).toFixed(1) + " L of fuel" : "incl. reserve") + "</span></div>" +
+    "</div>";
+
+  // Race picture
+  const scale = Math.max(lead.time, best.time) * 1.01;
+  h += "<div class=\"bars\"><div class=\"barrow\"><span>Leader</span><div class=\"track\">" + bar(lead.plan, R.leadPace, scale, "lead") + "<div class=\"flagline\" style=\"left:" + (R.T / scale * 100).toFixed(3) + "%\"></div></div></div>" +
+    "<div class=\"barrow\"><span>You</span><div class=\"track\">" + bar(best.plan, R.pace, scale, R.ve ? "me-ve" : "me-fuel") + "<div class=\"flagline\" style=\"left:" + (R.T / scale * 100).toFixed(3) + "%\"></div></div></div>" +
+    "<div class=\"axis\"><span></span><div><span>0:00:00</span><span>" + clock(scale) + "</span></div></div>" +
+    "<div class=\"axis\"><span></span><span>Numbers are laps per stint, gaps are pit stops, the line marks the scheduled end at " + clock(R.T) + ".</span></div></div>";
+
+  // A pace far off the leader's is almost always a typo or an out-lap taken as pace
+  if (R.pace > R.leadPace * 1.25) h += "<div class=\"note alert\"><b>Check your race pace: " + mmss(R.pace) + "</b> is " + Math.round((R.pace / R.leadPace - 1) * 100) + "% slower than the leader's " + mmss(R.leadPace) + ". If that is not right, enter your real race pace under Your race pace.</div>";
+  // Lapping and extra-lap risk
+  if (best.iLead) {
+    h += Math.abs(R.leadPace - R.pace) < 0.05
+      ? "<div class=\"note warn\"><b>The leader's pace is the same as yours</b> (" + mmss(R.pace) + "), so the plan treats you as the leader and ends the race at your own crossing after " + clock(R.T) + ". Enter the race leader's pace (the fastest car overall, any class) for the right lap count: a faster leader can mean one lap fewer for you.</div>"
+      : "<div class=\"note good\">The leader's pace you entered (" + mmss(R.leadPace) + ") is slower than yours (" + mmss(R.pace) + "), so the plan has you leading and the race ends at your own crossing after " + clock(R.T) + ". If you are not the fastest car, enter the race leader's pace.</div>";
+  } else if (best.lapped.length) {
+    const ev = best.lapped.slice(0, 5).map(e => "<b>" + clock(e.t) + "</b> (your lap " + e.lap + ")").join(", ");
+    h += "<div class=\"note plain\">The leader should lap you around " + ev + (best.lapped.length > 5 ? " and " + (best.lapped.length - 5) + " more time(s)" : "") + "." + (best.lapped.length > down ? " Your pit stops fall at different times, so you get " + (down > 0 ? "part of that" : "the lap") + " back when the leader pits, and you finish " + (down > 0 ? down + " lap" + (down > 1 ? "s" : "") + " down." : "on the lead lap.") : " Expect blue flags a lap or two earlier.") + "</div>";
+  } else {
+    h += "<div class=\"note good\">You stay on the lead lap for the whole race.</div>";
+  }
+  const lapCost = R.ve ? Math.ceil(R.veC * 10) / 10 + "% energy (" + ceil1(R.fuelC).toFixed(1) + " L)" : ceil1(R.fuelC).toFixed(1) + " L";
+  if (!best.iLead) {
+    const tight = best.spare < 0.25 * R.pace;
+    h += "<div class=\"note " + (tight ? "warn" : "plain") + "\">" + (tight ? "<b>Extra-lap risk.</b> " : "") + "You finish lap " + best.M + " about <b>" + best.spare.toFixed(0) + " s</b> after the leader takes the flag. If you run " +
+      (best.spare / best.M).toFixed(2) + " s per lap faster than planned, or the leader finishes that much later, you cross the line before the flag and must do lap " + (best.M + 1) + ". One more lap costs " + lapCost + "." +
+      (tight ? " Fuel for " + (best.M + 1) + " laps." : "") + "</div>";
+  }
+  h += "</section>";
+
+  // Strategies
+  h += "<section class=\"col\"><h2>Strategy options</h2>";
+  if (equal && full.plan.length > 1 && full.M === equal.M) {
+    const dLL = litreLaps(full.plan) - litreLaps(equal.plan), pits = equal.pit - full.pit;
+    const track = driveTotal(full.plan) - driveTotal(equal.plan), net = track - pits;
+    const kStar = dLL > 1e-6 && pits > 0 ? pits / dLL * 10 : null;
+    const be = kStar === null ? "" : kStar > 2 ? " Fuel would have to cost more than 2 s per 10 L for equal stints to win, which no car does." : " Equal stints only win if fuel costs more than <b>" + kStar.toFixed(2) + " s per 10 L</b>.";
+    const lighter = "Equal stints carry <b>" + Math.abs(dLL / full.M).toFixed(1) + " L " + (dLL >= 0 ? "less" : "more") + "</b> than full tanks on an average lap";
+    if (R.P.k > 0) {
+      h += "<div class=\"note " + (net > 0.05 ? "good" : "plain") + "\"><b>Does a lighter car pay off?</b> " + lighter + ", which " + (track >= 0 ? "gains" : "costs") + " <b>" + Math.abs(track).toFixed(1) + " s</b> on track over the race. They spend <b>" + pits.toFixed(1) + " s</b> longer refuelling, because full tanks get more fuel for free on the grid. Net: equal stints are <b>" + Math.abs(net).toFixed(1) + " s " + (net > 0 ? "faster" : "slower") + "</b>." + (net > 0 ? "" : be) + "</div>";
+    } else {
+      h += "<div class=\"note plain\"><b>Fuel weight is switched off.</b> " + lighter + " and spend " + pits.toFixed(1) + " s longer refuelling." + be + "</div>";
+    }
+  }
+  h += "<div class=\"strats\">";
+  const delta = (a, b) => a.M !== b.M ? (b.M - a.M) + " lap fewer" : "+" + (a.time - b.time).toFixed(1) + " s";
+  h += stratCard(R, full, "Full tanks, short last fill", "Start full and refill to the brim at every stop. The last stop adds only what the finish needs. Fewest seconds spent refuelling, and a full tank keeps the pit window flexible if a safety car or rain appears. ", bestIsFull, bestIsFull ? "" : delta(full, equal));
+  if (equal) h += stratCard(R, equal, "Equal stints", "Split the laps evenly and add the same amount at every stop. Tyre stints are the same length and no stint starts on a full tank. You start with less than a full tank, so more " + unit + " goes in during stops, which costs pit time.", !bestIsFull, bestIsFull ? delta(equal, full) : "");
+  if (save) {
+    const pct = (1 - save.ratio) * 100;
+    const verdict = pct <= 4 ? "Realistic with lift-and-coast." : pct <= 8 ? "Hard. Needs steady saving every lap." : "Unlikely without a long safety car.";
+    h += "<article class=\"strat\"><div class=\"strat-head\"><h3>Save " + unit + ", skip a stop</h3><span class=\"pill cost\">" + pct.toFixed(1) + "% saving</span></div>" +
+      "<p>Cover the same " + save.M + " laps with " + (save.plan.length - 1) + " stop" + (save.plan.length - 1 === 1 ? "" : "s") + " instead of " + (full.plan.length - 1) + ". " + verdict + "</p>" +
+      "<div class=\"mini\"><div class=\"stat\"><span class=\"k\">Target per lap</span><span class=\"v\">" + (R.ve ? (R.veC * save.ratio).toFixed(2) + "%" : (R.fuelC * save.ratio).toFixed(2) + " L") + "</span>" + (R.ve ? "<span class=\"s\">" + (R.fuelC * save.ratio).toFixed(2) + " L fuel</span>" : "") + "</div>" +
+      "<div class=\"stat\"><span class=\"k\">Time saved</span><span class=\"v\">" + save.gain.toFixed(0) + " s</span></div>" +
+      "<div class=\"stat\"><span class=\"k\">Break-even</span><span class=\"v\">" + save.perLap.toFixed(2) + " s</span><span class=\"s\">pace loss per lap</span></div></div>" +
+      "<p>Worth it only if saving costs you less than " + save.perLap.toFixed(2) + " s per lap. Stints would be " + save.plan.map(s => s.laps).join(" / ") + " laps, full tank each time.</p></article>";
+  }
+  h += "</div></section>";
+
+  h += "<p class=\"foot\">How it is calculated: the race ends when the leader first crosses the line after the scheduled time, and you finish the lap you are on. Your lap time changes with fuel on board as set under Fuel weight; the leader\u2019s pace is constant. Tyre wear, traffic, weather and safety cars are not modelled. Amounts are rounded up. Planning uses " + (R.ve ? R.veC.toFixed(2) + "% energy and " + R.fuelC.toFixed(2) + " L fuel" : R.fuelC.toFixed(2) + " L") + " per lap.</p>";
+  out.innerHTML = h;
+}
+
+
+/* ---------- race weather forecast (LMU's own, as set for the event) ---------- */
+// LMU gives five points for each session: start, 25%, 50%, 75% and finish of its length, each with a sky type,
+// temperature and chance of rain. Sky types 0-4 are dry (clear to overcast), 5-10 have rain (drizzle to storm).
+const SKY = ["Clear", "Light clouds", "Partly cloudy", "Mostly cloudy", "Overcast", "Drizzle", "Light rain", "Light rain", "Rain", "Heavy rain", "Storm"];
+const WX_NODES = [["START", "start"], ["NODE_25", "25%"], ["NODE_50", "half"], ["NODE_75", "75%"], ["FINISH", "finish"]];
+// The race's forecast when the event has a race; otherwise (a practice-only event) the current session's.
+function raceForecast(w) {
+  if (!w || typeof w !== "object") return null;
+  const sched = LIVE.ev && Array.isArray(LIVE.ev.scheduledSessions) ? LIVE.ev.scheduledSessions : null;
+  const hasRace = !sched || sched.some(x => /RACE/i.test(x.name || ""));
+  const cur = ((LIVE.si && LIVE.si.session) || "").replace(/[0-9]+$/, "");
+  const want = hasRace ? "RACE" : cur;
+  const key = Object.keys(w).find(k => k.toUpperCase() === want) || (hasRace ? null : Object.keys(w).find(k => /RACE/i.test(k)));
+  const r = key ? w[key] : null;
+  if (!r || typeof r !== "object") return null;
+  const num = x => { if (typeof x === "number") return x; if (x && typeof x === "object") { for (const k of ["currentValue", "value", "stringValue"]) if (x[k] !== undefined && isFinite(parseFloat(x[k]))) return parseFloat(x[k]); } return NaN; };
+  const nodes = [];
+  for (const [k, label] of WX_NODES) {
+    const n = r[k];
+    if (!n) continue;
+    let rain = num(n.WNV_RAIN_CHANCE), sky = num(n.WNV_SKY), temp = num(n.WNV_TEMPERATURE);
+    if (temp > 150) temp -= 273.15;                                                      // Kelvin
+    const skyName = n.WNV_SKY && n.WNV_SKY.stringValue ? String(n.WNV_SKY.stringValue) : "";   // LMU's own wording
+    nodes.push({ label, rain, sky: isFinite(sky) ? Math.round(sky) : NaN, skyName, temp });
+  }
+  if (!nodes.length) return null;
+  // Chance of rain as 0-1 or 0-100: fractions when every value is at most 1 and one has decimals.
+  const rv = nodes.map(n => n.rain).filter(x => isFinite(x));
+  const frac = rv.length && rv.every(x => x <= 1) && rv.some(x => x % 1 !== 0);
+  nodes.forEach(n => { n.rain = isFinite(n.rain) ? Math.round(frac ? n.rain * 100 : n.rain) : NaN; });
+  const maxRain = Math.max(...nodes.map(n => (n.rain >= 0 ? n.rain : 0)));
+  const wetSky = nodes.some(n => n.sky >= 5);
+  const what = /RACE/i.test(key) ? "Race" : key.charAt(0) + key.slice(1).toLowerCase();
+  return { what, nodes, maxRain, wetSky, risk: wetSky || maxRain >= 50 ? "high" : maxRain >= 20 ? "some" : "none" };
+}
+function forecastHtml(wx, R) {
+  if (!wx) return "";
+  const cells = wx.nodes.map(n => "<span class=\"wxn\"><b>" + n.label + "</b> " + (n.skyName || SKY[n.sky] || "–") + (n.rain >= 0 ? ", " + n.rain + "% rain" : "") + (isFinite(n.temp) ? ", " + Math.round(n.temp) + "°C" : "") + "</span>").join(" · ");
+  if (wx.risk === "none") return "<div class=\"note good\"><b>" + wx.what + " forecast: dry.</b> " + cells + "</div>";
+  let tip = "";
+  if (R && !R.error && R.full && R.full.plan && R.full.plan.length) {
+    const fullLaps = Math.floor(R.capL - R.P.f - 1e-9);
+    const s0 = R.full.plan[0];
+    tip = R.full.plan.length > 1 && s0.fill < R.capL - 0.5
+      ? " <b>Start with a full tank</b> (" + (R.ve ? "100% energy" : R.tank + " L") + ", about " + fullLaps + " laps): if it rains, one stop can take fuel and wet tyres together, instead of a fuel stop and then a separate tyre stop."
+      : "";
+  }
+  if (wx.what !== "Race") tip = "";
+  return "<div class=\"note " + (wx.risk === "high" ? "alert" : "warn") + "\"><b>" + wx.what + " forecast: " + (wx.risk === "high" ? "rain likely" : "rain possible") + " (up to " + wx.maxRain + "%).</b> " + cells + "." + tip + "</div>";
+}
+
+/* ---------- live data from the game (only in the local copy started by the helper) ---------- */
+const LIVE = { on: location.hostname === "localhost" || location.hostname === "127.0.0.1", laps: {}, seen: {}, n: 0, msg: "" };
+async function getJ(u) {
+  const r = await fetch(u, { cache: "no-store" });
+  if (!r.ok) throw new Error("http " + r.status);
+  const t = await r.text();
+  if (!t) throw new Error("empty");
+  return JSON.parse(t);
+}
+// Exact fuel and energy levels read at every lap line from the standings (the game's lap log rounds
+// them to 1/255 steps). Use per lap = your last green lap, as LMU's own estimate does: no pit stop, no refuel,
+// not lap 1 and not the first lap after a refuel.
+function recordLap(me) {
+  let R = LIVE.rec;
+  if (!R || R.name !== me.driverName || me.lapsCompleted < R.lc) R = LIVE.rec = { name: me.driverName, lc: me.lapsCompleted, pts: [], pitSeen: false };
+  if (me.lapsCompleted > R.lc) {
+    const fi = (LIVE.rr && LIVE.rr.fuelInfo) || {};
+    const f = fi.maxFuel > 0 && fi.currentFuel >= 0 ? fi.currentFuel / fi.maxFuel : me.fuelFraction;
+    R.pts.push({ lap: me.lapsCompleted, f, v: me.veFraction, pit: !!(me.pitting || R.pitSeen) });
+    if (R.pts.length > 12) R.pts.shift();
+    R.lc = me.lapsCompleted; R.pitSeen = false;
+  } else if (me.pitting) R.pitSeen = true;
+}
+// Fuel ratio for the car setup: litres per 1% energy, always rounded UP to the setup's 0.01 steps, so the fuel
+// never runs out before the energy. Used everywhere on the page, so the same consumption gives the same ratio.
+function ratioUp(x) { return x > 0 ? Math.ceil(x * 100 - 1e-6) / 100 : NaN; }
+// The ratio the planner works with (its fuel and energy per lap), when the planner was filled for this track and car class.
+function plannerRatio() {
+  const inp = read(), f = pick(inp.fuelP, inp.fuelQ, inp.useFrom), v = pick(inp.veP, inp.veQ, inp.useFrom);
+  let k = ""; try { k = localStorage.getItem("lmu-planner-for") || ""; } catch (e) {}
+  const me = LIVE.st && LIVE.st.find(c => c.player);
+  return f > 0 && v > 0 && me && LIVE.si && k === LIVE.si.trackName + "|" + me.carClass ? f / v : NaN;
+}
+function exactRate(key, scale) {
+  const R = LIVE.rec, d = [];
+  if (!R) return NaN;
+  for (let i = R.pts.length - 1; i >= 1 && d.length < 3; i--) {   // your last 3 clean laps (one lap alone is too jumpy)
+    const a = R.pts[i - 1], b = R.pts[i];
+    if (b.lap !== a.lap + 1 || a.pit || b.pit || b.lap <= 1 || !(a.f > b.f) || !(a[key] > b[key])) continue;
+    if (i >= 2 && R.pts[i - 2].lap === a.lap - 1 && R.pts[i - 2].f < a.f) continue;
+    d.push(a[key] - b[key]);
+  }
+  return d.length ? d.reduce((x, y) => x + y, 0) / d.length * scale : NaN;
+}
+// Per-lap use from the game's lap log: the latest run of consecutive laps where the level only drops.
+function useRate(log, key, scale) {
+  if (!Array.isArray(log)) return NaN;
+  const v = log.filter(e => typeof e[key] === "number");
+  let single = NaN, i = v.length - 1;
+  while (i > 0) {
+    let j = i;
+    while (j > 0 && v[j - 1][key] > v[j][key] && v[j].lap === v[j - 1].lap + 1) j--;
+    if (i - j >= 2) return (v[j][key] - v[i][key]) / (i - j) * scale;
+    if (i - j === 1 && isNaN(single)) single = (v[j][key] - v[i][key]) * scale;
+    i = j === i ? i - 1 : j;
+  }
+  return single;
+}
+// The fuel ratio currently set in the game's pit menu.
+function gameRatio() {
+  const item = LIVE.rr && LIVE.rr.pitMenu && (LIVE.rr.pitMenu.pitMenu || []).find(i => /FUEL RATIO/i.test(i.name || ""));
+  return item && item.settings && item.settings[item.currentSetting] ? parseFloat(item.settings[item.currentSetting].text) : NaN;
+}
+function trackLaps(car) {
+  const k = car.driverName;
+  if (LIVE.seen[k] !== undefined && car.lapsCompleted > LIVE.seen[k] && car.lastLapTime > 0) (LIVE.laps[k] = LIVE.laps[k] || []).push(car.lastLapTime);
+  LIVE.seen[k] = car.lapsCompleted;
+}
+function paceOf(car) {
+  const best = car.bestLapTime > 0 ? car.bestLapTime : Infinity;
+  const clean = (LIVE.laps[car.driverName] || []).filter(t => t <= best * 1.07).slice(-6);
+  if (clean.length) return clean.reduce((a, b) => a + b, 0) / clean.length;
+  return car.lastLapTime > 0 && car.lastLapTime <= best * 1.07 ? car.lastLapTime : car.bestLapTime > 0 ? car.bestLapTime : NaN;
+}
+function liveState() {
+  const si = LIVE.si, st = LIVE.st, rr = LIVE.rr, inp = read();
+  const me = st.find(c => c.player);
+  if (!me) return null;
+  const lead = st.find(c => c.position === 1) || me;
+  const fi = (rr && rr.fuelInfo) || {};
+  const maxFuel = fi.maxFuel > 0 ? fi.maxFuel : inp.tank;
+  const ve = liveVe(me);
+  const log = LIVE.usage && LIVE.usage[me.driverName];
+  // Per lap: this session's exact lap-line readings, then this weekend's clean laps from the helper's session logs.
+  // The game's own lap log only as a last resort, never in the first two race laps, and never stored in the planner.
+  const wk = LIVE.wk && LIVE.wk.n > 0 ? LIVE.wk : null;
+  let cF = exactRate("f", maxFuel), cV = ve ? exactRate("v", 100) : NaN, src = "this session";
+  if (!(cF > 0) && wk && wk.fuel > 0) { cF = wk.fuel; src = wk.from === "TinyPedal history" ? "in TinyPedal's history" : "this weekend"; }
+  if (ve && !(cV > 0) && wk && wk.ve > 0) cV = wk.ve;
+  let measured = cF > 0 && (!ve || cV > 0);
+  const gameOk = !/RACE/i.test(si.session || "") || me.lapsCompleted >= 3;
+  if (!(cF > 0) && gameOk) { cF = useRate(log, "fuel", maxFuel); src = "the game's lap log"; }
+  if (ve && !(cV > 0) && gameOk) cV = useRate(log, "ve", 100);
+  const mg = 1 + Math.min(20, Math.max(0, inp.margin || 0)) / 100;
+  if (!(cF > 0)) { cF = pick(inp.fuelP, inp.fuelQ, inp.useFrom) * mg; src = "your inputs"; }
+  if (ve && !(cV > 0)) cV = pick(inp.veP, inp.veQ, inp.useFrom) * mg;
+  const fuelL = (fi.currentFuel >= 0 && fi.maxFuel > 0 ? fi.currentFuel / fi.maxFuel : me.fuelFraction) * maxFuel, vePct = me.veFraction * 100;
+  const lapsOn = Math.min(fuelL / cF, ve ? vePct / cV : Infinity);
+  const gr = gameRatio(), ratio = ve ? ratioUp(cF / cV) : NaN;
+  const capL = ve ? Math.min(Math.min(maxFuel, 100 * ratio) / cF, 100 / cV) : maxFuel / cF;
+  const left = Math.max(0, si.maxTime - (si.currentEventTime - si.startEventTime));
+  const S = { si, me, lead, ve, maxFuel, ratio, gameRatio: gr, cF, cV, measured, src, wk, fuelL, vePct, lapsOn, capL, left, race: /RACE/i.test(si.session || ""), pace: paceOf(me), leadPace: paceOf(lead) };
+  if (S.race && S.pace > 0 && S.leadPace > 0 && isFinite(lapsOn)) {
+    const r = Math.max(0, inp.reserve || 0), pitLoss = Math.max(0, inp.pitLoss || 0), fill = Math.max(0, inp.fillTime || 0);
+    const cross = (pace, into, until, lost) => { const d = Math.max(0, pace - into); return d + lost >= until ? 1 : 1 + Math.ceil((until - d - lost) / pace); };
+    const iLead = lead === me;
+    const nL = cross(S.leadPace, lead.timeIntoLap || 0, left, 0);
+    const flag = iLead ? left : Math.max(0, S.leadPace - (lead.timeIntoLap || 0)) + (nL - 1) * S.leadPace;
+    const frac = Math.min(1, Math.max(0, (me.timeIntoLap || 0) / S.pace));
+    let n = cross(S.pace, me.timeIntoLap || 0, flag, 0), short = 0, stops = 0;
+    for (let g = 0; g < 4; g++) {
+      // A stop is only called for when you cannot reach the flag at all; the reserve is added to the fill, never used to force a stop.
+      const bare = (n - frac) - lapsOn;
+      short = bare > 1e-6 ? bare + r : 0;
+      stops = short > 1e-6 ? Math.ceil(short / capL - 1e-9) : 0;
+      const lost = stops * pitLoss + (short > 0 ? short / capL * fill : 0);
+      const n2 = cross(S.pace, me.timeIntoLap || 0, flag, lost);
+      if (n2 === n) break; n = n2;
+    }
+    Object.assign(S, { iLead, lapsToGo: n, leadToGo: nL, frac, short, stops, r });
+  }
+  return S;
+}
+function renderLive() {
+  const el = $("livePanel");
+  if (!LIVE.on) { el.hidden = true; return; }
+  el.hidden = false;
+  if (!LIVE.si || !LIVE.st) {
+    el.innerHTML = "<div class=\"livehead\"><h2><span class=\"dot off\"></span>Live from LMU</h2><span>" + (LIVE.msg || "Connecting") + "</span></div>" +
+      "<div class=\"note plain\">No session data yet. Start Le Mans Ultimate and load a session; this panel fills in by itself.</div>";
+    return;
+  }
+  const S = liveState();
+  if (!S) { el.innerHTML = "<div class=\"livehead\"><h2><span class=\"dot off\"></span>Live from LMU</h2><span>Waiting for your car</span></div>"; return; }
+  // Energy to set, and the fuel your ratio loads with it.
+  const amt = laps => {
+    if (!S.ve) return ceil1(laps * S.cF).toFixed(1) + " L";
+    const e = Math.min(100, Math.ceil(Math.max(laps * S.cV, laps * S.cF / S.ratio) - 1e-6));
+    return e + "% <span class=\"sub\">· " + Math.min(S.maxFuel, ceil1(e * S.ratio)).toFixed(1) + " L</span>";
+  };
+  const stat = (k, v, s) => "<div class=\"stat\"><span class=\"k\">" + k + "</span><span class=\"v\">" + v + "</span><span class=\"s\">" + (s || "") + "</span></div>";
+  let h = "<div class=\"livehead\"><h2><span class=\"dot\"></span>Live from LMU</h2><span>" + (S.si.session || "") + " · " + (S.si.trackName || "") + " · " + clock(S.left) + " left" + (raceMinutes(S) > 0 ? " · race " + clock(raceMinutes(S) * 60).slice(0, -3) : "") + "</span></div><div class=\"headline\">";
+  h += stat("On board", S.ve ? S.vePct.toFixed(0) + "%" : S.fuelL.toFixed(1) + " L", S.ve ? S.fuelL.toFixed(1) + " L of fuel" : "of " + S.maxFuel + " L");
+  h += stat("Use per lap", S.ve ? S.cV.toFixed(2) + "%" : S.cF.toFixed(2) + " L", (S.ve ? S.cF.toFixed(2) + " L fuel · " : "") + (S.measured ? "measured " + S.src : S.src === "the game's lap log" && S.cF > 0 ? "game's estimate" : "from your inputs"));
+  h += stat("Laps on board", isFinite(S.lapsOn) ? S.lapsOn.toFixed(1) : "–", "full tank " + S.capL.toFixed(1));
+  if (S.lapsToGo !== undefined) {
+    h += stat("Laps to go", S.lapsToGo, "leader " + S.leadToGo + (S.iLead ? " (you lead)" : ""));
+    h += stat("Still to add", S.short > 1e-6 ? amt(S.short).replace(/<[^>]+>/g, "") : "0", S.short > 1e-6 ? S.stops + " stop" + (S.stops > 1 ? "s" : "") : "no stop needed");
+  } else {
+    h += stat("Your pace", S.pace > 0 ? lapfmt(S.pace) : "–", "fastest car " + (S.leadPace > 0 ? lapfmt(S.leadPace) : "–"));
+  }
+  h += "</div>";
+  if (S.lapsToGo !== undefined) {
+    const need = S.lapsToGo - S.frac;
+    if (S.short <= 1e-6) {
+      const spare = S.lapsOn - need, thin = spare < S.r;
+      const left = S.ve ? Math.max(0, S.vePct - need * S.cV).toFixed(1) + "% energy and " + Math.max(0, S.fuelL - need * S.cF).toFixed(1) + " L of fuel" : Math.max(0, S.fuelL - need * S.cF).toFixed(1) + " L";
+      h += "<div class=\"note " + (thin ? "plain" : "good") + "\"><b>No stop needed.</b> Expected at the flag: <b>" + left + "</b>, about " + spare.toFixed(1) + " laps spare." +
+        (thin ? " That is under your " + S.r + "-lap reserve, so " + (S.ve && S.fuelL / S.cF < S.vePct / S.cV ? "fuel" : S.ve ? "energy" : "fuel") + " is the one to watch. Saving a little per lap widens the margin." : "") + "</div>";
+    } else {
+      const latest = Math.max(0, Math.floor(S.lapsOn - 0.05));
+      const earliest = Math.max(0, Math.ceil(need + S.r - S.capL));
+      const afterLatest = need - latest + S.r;
+      h += "<div class=\"note " + (latest <= 2 ? "warn" : "plain") + "\"><b>" + (latest <= 0 ? "Pit this lap." : "Pit within " + latest + " lap" + (latest > 1 ? "s" : "") + ".") + "</b> " +
+        (S.stops === 1
+          ? "One stop finishes the race if you pit " + (earliest <= 0 ? "any time from now" : "no earlier than " + earliest + " lap" + (earliest > 1 ? "s" : "") + " from now") + ". Stopping at the last moment, fill to <b>" + amt(Math.min(S.capL, afterLatest)) + "</b>; add " + (S.ve ? S.cV.toFixed(1) + "%" : S.cF.toFixed(1) + " L") + " for every lap you stop earlier."
+          : "You need " + S.stops + " more stops. Fill to the brim at the next one.") + "</div>";
+    }
+    h += "<div class=\"note plain\">Pace over your recent laps <b>" + lapfmt(S.pace) + "</b>, leader <b>" + lapfmt(S.leadPace) + "</b>. Laps to go assumes the leader does not stop again.</div>";
+  }
+  if (S.ve) {
+    // One ratio on the whole page: the planner's (this weekend's clean laps) when it is set up for this track and
+    // car, otherwise your last 3 clean laps here. Your last laps are shown beside it when they differ.
+    const pr = plannerRatio(), useR = pr > 0 ? ratioUp(pr) : S.ratio, liveN = S.cF / S.cV;
+    const from = pr > 0 ? "this weekend's clean laps (same as the planner below)" : "your last laps this session";
+    const aside = pr > 0 && S.measured && S.src === "this session" && Math.abs(ratioUp(liveN) - useR) >= 0.015
+      ? " Your last laps here burn " + liveN.toFixed(3) + " L per 1%; if that holds over more laps the planner follows." : "";
+    const diff = S.gameRatio > 0 && Math.abs(S.gameRatio - useR) > 0.005;
+    h += diff
+      ? "<div class=\"note alert\"><b>Update your car setup: fuel ratio " + S.gameRatio.toFixed(2) + " → " + useR.toFixed(2) + ".</b> From " + from + "." + (S.gameRatio < useR ? " At the current setting fuel runs out before energy." : "") + aside + "</div>"
+      : "<div class=\"note " + (S.gameRatio > 0 ? "good" : "plain") + "\">Fuel ratio from your consumption: <b>" + useR.toFixed(2) + "</b>" + (S.gameRatio > 0 ? ", same as your car setup." : ". The car setup's ratio could not be read.") + aside + "</div>";
+  }
+  if (S.wk && S.wk.cond === "different") h += "<div class=\"note warn\"><b>Track " + (S.wk.wetNow ? "wet" : "dry") + " now, but this weekend's laps were " + (S.wk.wetData ? "wet" : "dry") + ".</b> Fuel per lap and pace will change; trust the numbers again after two clean laps in these conditions.</div>";
+  if (LIVE.wx) h += forecastHtml(LIVE.wx, null);
+  let plannedFor = ""; try { plannedFor = localStorage.getItem("lmu-planner-for") || ""; } catch (e) {}
+  if (plannedFor && plannedFor !== S.si.trackName + "|" + S.me.carClass)
+    h += "<div class=\"note alert\"><b>The planner still has the numbers from " + plannedFor.replace("|", " (") + ")</b>. They are replaced by themselves once you have two clean laps here, or press the button below.</div>";
+  if (LIVE.wkOld) h += "<div class=\"note alert\"><b>The helper running is an older version.</b> Double-click the Pit Wall shortcut once to switch to the new one (LMU can stay open), then this page fills itself in from this weekend's laps.</div>";
+  // The planner must not plan with a different number from what you are measuring.
+  const inp = read(), planF = pick(inp.fuelP, inp.fuelQ, inp.useFrom);
+  if (S.measured && S.cF > 0 && !(planF > 0 && Math.abs(planF - S.cF) / S.cF <= 0.05)) {
+    h += "<div class=\"note alert\"><b>The planner uses " + (planF > 0 ? planF.toFixed(2) + " L" : "no number") + " per lap, but you are using " + S.cF.toFixed(2) + " L</b> (measured " + S.src + ").<br><button class=\"act\" id=\"useMeasured\" type=\"button\">Plan with " + S.cF.toFixed(2) + " L per lap</button></div>";
+  }
+  h += "<button class=\"act\" id=\"prefillBtn\" type=\"button\">Fill the planner from this session</button>" + (LIVE.filled ? "<div class=\"foot\">" + LIVE.filled + "</div>" : "");
+  el.innerHTML = h;
+  $("prefillBtn").addEventListener("click", prefill);
+  if ($("useMeasured")) $("useMeasured").addEventListener("click", () => {
+    $("fuelP").value = S.cF.toFixed(2); $("fuelQ").value = S.cF.toFixed(2);
+    if (S.ve && S.cV > 0) { $("veP").value = S.cV.toFixed(2); $("veQ").value = S.cV.toFixed(2); }
+    update(true); renderLive();
+  });
+}
+// Scheduled race length in minutes: from the event schedule, or from the session clock once the race is on.
+function raceMinutes(S) {
+  const list = LIVE.ev && LIVE.ev.scheduledSessions;
+  const race = Array.isArray(list) ? list.find(x => /RACE/i.test(x.name || "")) : null;
+  if (race && race.lengthTime > 0) return race.lengthTime;
+  return S.race && S.si.maxTime > 0 ? S.si.maxTime / 60 : NaN;
+}
+function prefill() {
+  const S = liveState();
+  if (!S) return;
+  const quali = /QUAL/i.test(S.si.session || ""), did = [];
+  try { localStorage.setItem("lmu-planner-for", S.si.trackName + "|" + S.me.carClass); } catch (e) {}
+  const set = (id, v) => { $(id).value = v; };
+  $("modeVe").checked = S.ve; $("modeFuel").checked = !S.ve; did.push(S.ve ? "fuel + energy car" : "fuel-only car");
+  set("tank", S.maxFuel); did.push("tank " + S.maxFuel + " L");
+  if (S.measured && S.src === "this session") {
+    set(quali ? "fuelQ" : "fuelP", S.cF.toFixed(2)); if (S.ve) set(quali ? "veQ" : "veP", S.cV.toFixed(2));
+    did.push("use (stored as " + (quali ? "qualifying" : "practice") + ") " + S.cF.toFixed(2) + " L" + (S.ve ? " and " + S.cV.toFixed(2) + "%" : "") + " per lap");
+  }
+  if (S.ve && S.gameRatio > 0) { set("ratio", S.gameRatio); did.push("car setup fuel ratio " + S.gameRatio + " (for checking only)"); }
+  const t = LIVE.rr && LIVE.rr.pitStopTimes && LIVE.rr.pitStopTimes.times;
+  if (t) {
+    const ft = S.ve ? (t.virtualEnergyFillRate > 0 ? 1 / t.virtualEnergyFillRate : NaN) : (t.FuelFillRate > 0 ? S.maxFuel / t.FuelFillRate : NaN);
+    if (ft > 0) { set("fillTime", ft.toFixed(1)); did.push("refuel time " + ft.toFixed(0) + " s"); }
+  }
+  // Your pace from this session only when it looks like real flying laps: a short session can have nothing but an
+  // out-lap from the pits. Otherwise this weekend's (or TinyPedal's) pace, or left as it is.
+  const wkP = S.wk && S.wk.pace > 0 ? S.wk.pace : NaN, ldP = S.leadPace > 0 ? S.leadPace : NaN;
+  const paceOk = S.pace > 0 && (!(wkP > 0) || S.pace <= wkP * 1.1) && (!(ldP > 0) || S.pace <= ldP * 1.25);
+  if (paceOk) { set("myLap", mmss(S.pace)); did.push("your pace " + mmss(S.pace)); }
+  else if (wkP > 0) { set("myLap", mmss(wkP)); did.push("your pace " + mmss(wkP) + " (" + (S.wk.from === "TinyPedal history" ? "TinyPedal's history" : "this weekend") + "; no flying laps this session)"); }
+  else did.push("your pace left as it is (no flying laps this session yet)");
+  if (S.leadPace > 0 && (!(wkP > 0) || S.leadPace <= wkP * 1.1)) { set("leadLap", mmss(S.leadPace)); did.push("fastest car " + mmss(S.leadPace)); }
+  const mins = raceMinutes(S);
+  if (mins > 0) { set("durH", Math.floor(mins / 60)); set("durM", Math.round(mins % 60)); did.push("race length " + clock(mins * 60).slice(0, -3)); }
+  LIVE.filled = "Filled in: " + did.join(", ") + ". Pace comes from " + "the lap times seen so far; adjust it to your expected race pace.";
+  update(true); renderLive();
+}
+// Race pace of the fastest car overall (any class) from its best lap this session, scaled by how your race pace
+// compares with your own best lap (race laps are slower than a best lap). NaN until someone else has a lap time.
+function leaderEst(me, myPace) {
+  const st = LIVE.st || []; let best = Infinity, who = null;
+  for (const c of st) if (c.bestLapTime > 0 && c.bestLapTime < best) { best = c.bestLapTime; who = c; }
+  if (!who || who === me || !isFinite(best)) return NaN;
+  const ratio = me.bestLapTime > 0 && myPace > 0 ? Math.min(1.08, Math.max(1, myPace / me.bestLapTime)) : 1.01;
+  return best * ratio;
+}
+// In practice and qualifying, keep the leader's pace up to date as the fastest lap improves.
+function followLeader(me) {
+  if (/RACE/i.test((LIVE.si && LIVE.si.session) || "")) return;
+  const myPace = parseLap($("myLap").value), le = leaderEst(me, myPace);
+  if (!(le > 0) || (LIVE.leadSet > 0 && Math.abs(le - LIVE.leadSet) < 0.2)) return;
+  LIVE.leadSet = le; $("leadLap").value = mmss(le); update(true);
+}
+// Fuel only or fuel + energy follows the car you are in (LMP2, LMP3 and GTE run on fuel only).
+const FUEL_ONLY = { LMP2: 1, LMP2_ELMS: 1, LMP3: 1, GTE: 1 };
+function liveVe(me) { const fi = (LIVE.rr && LIVE.rr.fuelInfo) || {}; return !FUEL_ONLY[me.carClass] && fi.maxVirtualEnergy > 0; }
+function syncMode(me) {
+  if (!LIVE.rr || !LIVE.rr.fuelInfo) return;
+  const ve = liveVe(me);
+  if ($("modeVe").checked !== ve) { $("modeVe").checked = ve; $("modeFuel").checked = !ve; update(true); }
+}
+// Put this weekend's measured numbers into the planner whenever they are new (new track, car class or more laps),
+// so numbers left over from another car or track are never used. Your own edits stay until the data changes.
+function fillWeekend(me) {
+  const w = LIVE.wk;
+  if (!w || !(w.n > 0) || !(w.fuel > 0)) return;
+  const k = LIVE.si.trackName + "|" + me.carClass + "|" + w.n + "|" + w.fuel + "|" + w.form + "|" + w.lap1 + "|" + w.cond;
+  let last = ""; try { last = localStorage.getItem("lmu-weekend-filled") || ""; } catch (e) {}
+  if (k === last) return;
+  try { localStorage.setItem("lmu-weekend-filled", k); localStorage.setItem("lmu-planner-for", LIVE.si.trackName + "|" + me.carClass); } catch (e) {}
+  const set = (id, v) => { $(id).value = v; }, did = [];
+  const fi = (LIVE.rr && LIVE.rr.fuelInfo) || {}, ve = liveVe(me);
+  $("modeVe").checked = ve; $("modeFuel").checked = !ve;
+  if (fi.maxFuel > 0) set("tank", fi.maxFuel);
+  set("fuelP", w.fuel.toFixed(2)); set("fuelQ", w.fuel.toFixed(2)); did.push(w.fuel.toFixed(2) + " L per lap");
+  if (w.ve > 0) { set("veP", w.ve.toFixed(2)); set("veQ", w.ve.toFixed(2)); did.push(w.ve.toFixed(2) + "% energy per lap"); }
+  if (w.pace > 0 && w.cond !== "different") {
+    set("myLap", mmss(w.pace)); did.push("pace " + mmss(w.pace));
+    const le = leaderEst(me, w.pace);
+    if (le > 0) { set("leadLap", mmss(le)); LIVE.leadSet = le; did.push("leader pace " + mmss(le) + " (fastest car this session)"); }
+    else {
+      const lp = parseLap($("leadLap").value);
+      if (!(lp > 0) || Math.abs(lp - w.pace) / w.pace > 0.1) { set("leadLap", mmss(w.pace)); did.push("leader pace set to yours until another car sets a lap"); }
+    }
+  }
+  if (w.form > 0) { set("formL", w.form.toFixed(2)); did.push("formation lap " + w.form.toFixed(2) + " L"); }
+  if (typeof w.lap1 === "number") { const l1 = Math.max(0, w.lap1); set("lap1L", l1.toFixed(2)); did.push("lap 1 extra " + l1.toFixed(2) + " L"); }
+  LIVE.filled = (w.from === "TinyPedal history" ? "Filled in from TinyPedal's history for this track and class (" + w.n + " dry laps; nothing logged here yet)" : "Filled in from this weekend's " + w.n + " clean laps (" + w.from + ")" + (w.car ? " in the " + w.car : "")) + ": " + did.join(", ") + "." +
+    (w.cond === "different" ? " These laps were on a " + (w.wetData ? "wet" : "dry") + " track and it is " + (w.wetNow ? "wet" : "dry") + " now, so your pace was left as it is: set the pace you expect." : "");
+  update(true);
+}
+// No laps logged for this track and class yet (a new track, or a weekend that has just started): once this
+// session has measured laps, fill the planner from them, so it never plans a new track with the pace and fuel
+// per lap left over from the last one (Interlagos: 7 laps and 11 L planned for a 19-lap race).
+function fillFromSession(me) {
+  const k = LIVE.si.trackName + "|" + me.carClass;
+  let last = ""; try { last = localStorage.getItem("lmu-planner-for") || ""; } catch (e) {}
+  if (k === last) return;
+  const S = liveState();
+  if (!S || !S.measured || S.src !== "this session" || !(S.pace > 0)) return;
+  try { localStorage.setItem("lmu-planner-for", k); } catch (e) {}
+  prefill();
+}
+async function poll() {
+  try {
+    LIVE.si = await getJ("/rest/watch/sessionInfo");
+    LIVE.st = await getJ("/rest/watch/standings");
+    const me = LIVE.st.find(c => c.player), lead = LIVE.st.find(c => c.position === 1);
+    // Garage screen every poll: it has the exact fuel in litres (the standings round it to 1/255 of the tank).
+    try { LIVE.rr = await getJ("/rest/garage/UIScreen/RepairAndRefuel"); } catch (e) {}
+    if (me) recordLap(me);
+    const wetNow = Math.round((LIVE.si.averagePathWetness || 0) * 20) / 20;
+    if (me && (LIVE.n % 5 === 0 || !LIVE.wk || LIVE.wkKey !== LIVE.si.trackName + "|" + me.carClass + "|" + wetNow)) {
+      try { LIVE.wkKey = LIVE.si.trackName + "|" + me.carClass + "|" + wetNow; LIVE.wk = await getJ("/simhub/weekend?trk=" + encodeURIComponent(LIVE.si.trackName || "") + "&cls=" + encodeURIComponent(me.carClass || "") + "&wet=" + wetNow.toFixed(2)); LIVE.wkOld = false; }
+      catch (e) { LIVE.wk = null; LIVE.wkOld = /404/.test(String(e && e.message)); }
+      syncMode(me);
+      fillWeekend(me);
+      if (!(LIVE.wk && LIVE.wk.n > 0)) fillFromSession(me);
+      followLeader(me);
+    }
+    if (me) trackLaps(me); if (lead && lead !== me) trackLaps(lead);
+    if (LIVE.n % 5 === 0) {
+      try { LIVE.usage = await getJ("/rest/strategy/usage"); } catch (e) {}
+      try { LIVE.ev = await getJ("/rest/sessions/GetSessionsInfoForEvent"); } catch (e) {}
+      try { const wx = raceForecast(await getJ("/rest/sessions/weather")); if (JSON.stringify(wx) !== JSON.stringify(LIVE.wx)) { LIVE.wx = wx; update(false); } } catch (e) {}
+    }
+    // The scheduled race length is read from the game and filled in whenever it changes there.
+    const sched = LIVE.ev && Array.isArray(LIVE.ev.scheduledSessions) ? LIVE.ev.scheduledSessions.find(x => /RACE/i.test(x.name || "")) : null;
+    const mins = sched && sched.lengthTime > 0 ? sched.lengthTime : (/RACE/i.test(LIVE.si.session || "") && LIVE.si.maxTime > 0 ? LIVE.si.maxTime / 60 : NaN);
+    if (mins > 0 && mins !== LIVE.durSeen) {
+      LIVE.durSeen = mins;
+      $("durH").value = Math.floor(mins / 60); $("durM").value = Math.round(mins % 60);
+      $("durHint").hidden = false; $("durHint").textContent = "Read from the game: " + (mins >= 60 ? Math.floor(mins / 60) + " h " : "") + Math.round(mins % 60) + " min race.";
+      update(true);
+    }
+    // The setup-ratio field follows the game, so the check against your consumption is always current.
+    const g = gameRatio(), veCar = LIVE.rr && LIVE.rr.fuelInfo && LIVE.rr.fuelInfo.maxVirtualEnergy > 0;
+    if (veCar && g > 0 && g !== LIVE.ratioSeen) { LIVE.ratioSeen = g; if (parseFloat($("ratio").value) !== g) { $("ratio").value = g; update(true); } }
+    LIVE.n++; LIVE.msg = "";
+  } catch (e) { LIVE.si = null; LIVE.st = null; LIVE.n = 0; LIVE.msg = "Game not reachable"; }
+  renderLive();
+  if (HIST.auto && HIST.sum && !HIST.busy) { const lk = histKeyFromLive(); if (lk && lk !== HIST.liveKey) { HIST.liveKey = lk; renderHistory(true); } }
+  setTimeout(poll, 2000);
+}
+
+/* ---------- history from your past sessions (LMU result files and TinyPedal), local copy only ---------- */
+// Your sessions are grouped by track and car model (CarType, e.g. "BMW M4 LMGT3"), so every livery and number of that model counts together.
+const HIST = { key: "lmu-history-v2", sum: null, models: {}, tp: {}, busy: false, msg: "", sel: "", auto: true, liveKey: "", applied: "", ok: null };
+const median = a => { const v = a.filter(x => isFinite(x)).sort((x, y) => x - y); if (!v.length) return NaN; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+const r2 = x => isFinite(x) ? Math.round(x * 100) / 100 : null;
+function xtag(b, n) { const m = b.match(new RegExp("<" + n + ">([^<]*)</" + n + ">")); return m ? m[1].replace(/&amp;/g, "&").trim() : ""; }
+function xlaps(d) {
+  return [...d.matchAll(/<Lap ([^>]*)>([^<]*)<\/Lap>/g)].map(m => {
+    const a = m[1], g = k => { const x = a.match(new RegExp("\\b" + k + "=\"([^\"]*)\"")); return x ? parseFloat(x[1]) : NaN; };
+    return { t: parseFloat(m[2]), fuel: g("fuel"), ve: g("ve"), pit: /\bpit="1"/.test(a) };
+  });
+}
+// One result file boiled down to what the planner needs.
+function summarize(text, name) {
+  const type = (name.match(/-\d+([A-Z])[A-Z]*\d*\.xml$/) || [])[1] || "?";
+  const out = { t: type, trk: xtag(text, "TrackCourse"), venue: xtag(text, "TrackVenue"), min: parseFloat(xtag(text, "Minutes")) || null, models: {} };
+  const drivers = text.split("<Driver>").slice(1).map(b => b.split("</Driver>")[0]);
+  for (const d of drivers) { const vn = xtag(d, "VehName"), ct = xtag(d, "CarType"); if (vn && ct) out.models[vn] = ct; }
+  const me = drivers.find(d => /<isPlayer>1</.test(d));
+  if (!me) return out;
+  const L = xlaps(me), pack = arr => arr.map(r2);
+  out.me = { cls: xtag(me, "CarClass"), car: xtag(me, "CarType"), laps: parseInt(xtag(me, "Laps")) || 0, stops: parseInt(xtag(me, "Pitstops")) || 0,
+    fin: xtag(me, "FinishStatus"), lt: pack(L.map(x => x.t)), pit: L.map((x, i) => x.pit ? i : -1).filter(i => i >= 0) };
+  if (L.some(x => isFinite(x.fuel))) { out.me.fu = L.map(x => isFinite(x.fuel) ? Math.round(x.fuel * 1000) / 1000 : null); out.me.ve = L.map(x => isFinite(x.ve) ? Math.round(x.ve * 1000) / 1000 : null); }
+  if (type === "R") {
+    const lead = drivers.find(d => xtag(d, "Position") === "1");
+    if (lead) { const LL = xlaps(lead); out.ld = { laps: parseInt(xtag(lead, "Laps")) || 0, car: xtag(lead, "CarType"), lt: pack(LL.map(x => x.t)), pit: LL.map((x, i) => x.pit ? i : -1).filter(i => i >= 0) }; }
+  }
+  return out;
+}
+function parseTP(text) {
+  const rows = text.trim().split(/\r?\n/).slice(1).map(l => l.split(",").map(x => parseFloat(x.replace(/"/g, ""))));
+  return rows.filter(r => r[0] >= 2 && r[1] === 1 && r[3] > 0).map(r => ({ lap: r[2], fuel: r[3], ve: r[4], cap: r[8] }));
+}
+function histSave() {
+  try { localStorage.setItem(HIST.key, JSON.stringify({ sum: HIST.sum, models: HIST.models })); }
+  catch (e) { HIST.msg = "History is too large to keep in this browser; it is read again next time."; }
+}
+async function loadHistory() {
+  if (HIST.busy) return;
+  HIST.busy = true; HIST.msg = "Looking for your result files"; renderHistory(true);
+  try {
+    const list = await getJ("/history/list");
+    HIST.ok = list;
+    if (!HIST.sum) { try { const c = JSON.parse(localStorage.getItem(HIST.key) || "{}"); HIST.sum = c.sum || {}; HIST.models = c.models || {}; } catch (e) { HIST.sum = {}; } }
+    const names = new Set(list.results.map(x => x.n));
+    for (const k of Object.keys(HIST.sum)) if (!names.has(k)) delete HIST.sum[k];
+    const todo = list.results.filter(x => !HIST.sum[x.n] || HIST.sum[x.n].s !== x.s);
+    let done = 0, last = Date.now();
+    const worker = async () => {
+      while (todo.length) {
+        const x = todo.shift();
+        try {
+          const txt = await (await fetch("/history/file?k=r&n=" + encodeURIComponent(x.n), { cache: "no-store" })).text();
+          const sm = summarize(txt, x.n); sm.s = x.s;
+          Object.assign(HIST.models, sm.models); delete sm.models;   // livery name -> car model, kept once for all files
+          HIST.sum[x.n] = sm;
+        } catch (e) { HIST.sum[x.n] = { s: x.s, bad: 1 }; }
+        done++;
+        if (Date.now() - last > 700) { last = Date.now(); HIST.msg = "Reading result files: " + done + " of " + (done + todo.length) + ". This is slow only the first time."; renderHistory(true); }
+      }
+    };
+    if (todo.length) await Promise.all([worker(), worker(), worker(), worker()]);
+    if (done) histSave();
+    HIST.tp = {};
+    for (const x of list.tp) {
+      try { HIST.tp[x.n.replace(/\.consumption$/, "")] = parseTP(await (await fetch("/history/file?k=t&n=" + encodeURIComponent(x.n), { cache: "no-store" })).text()); } catch (e) {}
+    }
+    HIST.msg = "";
+  } catch (e) { HIST.msg = "Could not read the history. Restart the helper with the latest Start Pit Wall.bat."; }
+  HIST.busy = false; renderHistory(true);
+}
+// Groups of your sessions: track + car model.
+function histGroups() {
+  const g = {};
+  for (const [n, sm] of Object.entries(HIST.sum || {})) {
+    if (!sm.me || !sm.me.car || !sm.trk) continue;
+    const k = sm.trk + "|" + sm.me.car;
+    (g[k] = g[k] || { trk: sm.trk, venue: sm.venue, car: sm.me.car, cls: sm.me.cls, list: [], races: 0, last: "" }).list.push(Object.assign({ n }, sm));
+    if (sm.t === "R") g[k].races++;
+    if (n > g[k].last) g[k].last = n;
+  }
+  return g;
+}
+function cleanLaps(lt, pit) {
+  const best = Math.min(...lt.filter((t, i) => i > 0 && t > 0));
+  return lt.map((t, i) => (i > 0 && t > 0 && !pit.includes(i) && !pit.includes(i - 1) && t <= best * 1.07) ? t : NaN);
+}
+const dateOf = n => n.slice(0, 10).replace(/_/g, "-");
+function histStats(G) {
+  const R = compute(read()), capL = R.error ? NaN : R.capL, fill = Math.max(0, parseFloat($("fillTime").value) || 0);
+  const tpRows = HIST.tp[G.trk + " - " + G.cls] || [];
+  const tank = (tpRows.find(r => r.cap > 0) || {}).cap || (LIVE.rr && LIVE.rr.fuelInfo && LIVE.rr.fuelInfo.maxFuel) || parseFloat($("tank").value) || NaN;
+  const races = G.list.filter(s => s.t === "R" && s.me.laps >= 3 && s.me.lt.length >= 3).sort((a, b) => b.n < a.n ? -1 : 1);
+  const rows = races.map(s => {
+    const c = cleanLaps(s.me.lt, s.me.pit), med = median(c);
+    const l1 = s.me.lt[0] > 0 ? s.me.lt[0] - med : NaN;
+    const stops = s.me.pit.map((p, j) => {
+      const cost = (s.me.lt[p] - med) + ((s.me.lt[p + 1] || med) - med);
+      const next = j + 1 < s.me.pit.length ? s.me.pit[j + 1] : s.me.lt.length;
+      const lane = isFinite(capL) ? cost - Math.min(1, (next - p) / capL) * fill : NaN;
+      return { cost, lane };
+    }).filter(x => x.cost > 5 && x.cost < 200);
+    const lmed = s.ld && s.ld.lt.length > 2 ? median(cleanLaps(s.ld.lt, s.ld.pit)) : NaN;
+    return { s, med, l1, stops, lmed };
+  });
+  const recent = rows.slice(0, 5);
+  const use = { pace: median(recent.map(x => x.med)), lead: median(recent.map(x => x.lmed)),
+    l1: median(rows.slice(0, 8).map(x => x.l1).filter(x => x > 0 && x < 25)),
+    stop: median(rows.flatMap(x => x.stops.map(y => y.cost))), lane: median(rows.flatMap(x => x.stops.map(y => y.lane))) };
+  // Fuel and energy per lap from sessions that logged them (newer LMU versions), split race vs practice and qualifying.
+  const per = { R: { f: [], v: [] }, PQ: { f: [], v: [] } };
+  for (const s of G.list) {
+    if (!s.me.fu) continue;
+    const bucket = s.t === "R" ? per.R : per.PQ;
+    for (let i = 1; i < s.me.fu.length; i++) {
+      if (s.me.pit.includes(i) || s.me.pit.includes(i - 1)) continue;
+      const df = s.me.fu[i - 1] - s.me.fu[i], dv = s.me.ve[i - 1] - s.me.ve[i];
+      if (df > 0 && df < 0.2) { bucket.f.push(df); if (dv > 0 && dv < 0.3) bucket.v.push(dv); }
+    }
+  }
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
+  const cons = { rF: avg(per.R.f) * tank, rV: avg(per.R.v) * 100, pF: avg(per.PQ.f) * tank, pV: avg(per.PQ.v) * 100, rN: per.R.f.length, pN: per.PQ.f.length };
+  cons.extra = cons.rN >= 5 && cons.pN >= 5 ? Math.max(cons.rF / cons.pF, (cons.rV / cons.pV) || 0) - 1 : NaN;
+  const tp = tpRows.length ? { n: tpRows.length, fuel: median(tpRows.map(r => r.fuel)), ve: median(tpRows.map(r => r.ve)) } : null;
+  return { rows, use, cons, tp, tank };
+}
+function histKeyFromLive() {
+  if (!LIVE.si || !LIVE.st) return "";
+  const me = LIVE.st.find(c => c.player); if (!me) return "";
+  const track = String(LIVE.si.trackName || "").toLowerCase();
+  const vn = me.vehicleName || me.vehName || me.fullTeamName || "";
+  const car = HIST.models[vn] || "";
+  const g = histGroups();
+  const keys = Object.keys(g).filter(k => track && (g[k].trk.toLowerCase() === track || String(g[k].venue || "").toLowerCase() === track));
+  const exact = keys.find(k => car && g[k].car === car);
+  if (exact) return exact;
+  const cls = me.carClass || me.vehicleClass || "";
+  return keys.filter(k => !cls || g[k].cls === cls).sort((a, b) => g[b].last < g[a].last ? -1 : 1)[0] || "";
+}
+function applyHistory() {
+  const G = histGroups()[HIST.sel]; if (!G) return;
+  const { use, cons } = histStats(G), did = [];
+  if (use.pace > 0) { $("myLap").value = mmss(use.pace); did.push("your pace " + mmss(use.pace)); }
+  if (use.lead > 0) { $("leadLap").value = mmss(use.lead); did.push("leader " + mmss(use.lead)); }
+  if (use.l1 > 0) { $("startLoss").value = Math.round(use.l1 * 2) / 2; did.push("lap 1 slower by " + (Math.round(use.l1 * 2) / 2) + " s"); }
+  if (use.lane > 0) { $("pitLoss").value = Math.round(use.lane * 2) / 2; did.push("pit lane loss " + (Math.round(use.lane * 2) / 2) + " s"); }
+  if (isFinite(cons.extra)) { const m = Math.max(0, Math.round(cons.extra * 200) / 2); $("margin").value = m; did.push("race margin " + m + "%"); }
+  HIST.applied = did.length ? "Used from history: " + did.join(", ") + "." : "Nothing in the history to use yet.";
+  update(true); renderHistory(true);
+}
+function renderHistory(force) {
+  const el = $("histPanel");
+  if (!LIVE.on) { el.hidden = true; return; }
+  el.hidden = false;
+  if (!force && HIST.busy) return;
+  const g = histGroups(), keys = Object.keys(g).sort((a, b) => g[b].last < g[a].last ? -1 : 1);
+  if (HIST.auto) { const lk = histKeyFromLive(); if (lk) HIST.sel = lk; }
+  if (!g[HIST.sel]) HIST.sel = keys.find(k => g[k].races) || keys[0] || "";
+  let h = "<div class=\"livehead\"><h2>From your history</h2><span>" + (HIST.sum ? Object.keys(HIST.sum).length + " result files" : "") + "</span></div>";
+  if (HIST.msg) h += "<div class=\"note plain\">" + HIST.msg + "</div>";
+  if (HIST.ok && !HIST.ok.resultsDir) h += "<div class=\"note warn\">LMU's Results folder was not found. Set it at the top of lmu-fuel-helper.ps1.</div>";
+  if (!keys.length) { el.innerHTML = h + (HIST.busy ? "" : "<div class=\"note plain\">No sessions of yours found yet.</div>"); return; }
+  h += "<div class=\"histrow\"><select id=\"histSel\" aria-label=\"Track and car model\">" + keys.map(k => "<option value=\"" + k.replace(/"/g, "&quot;") + "\"" + (k === HIST.sel ? " selected" : "") + ">" + g[k].trk + " · " + g[k].car + " (" + g[k].races + " race" + (g[k].races === 1 ? "" : "s") + ")</option>").join("") + "</select>" +
+    (HIST.auto ? "<small class=\"dim\">follows the game</small>" : "<button class=\"link\" id=\"histAuto\" type=\"button\">Follow the game</button>") + "</div>";
+  const G = g[HIST.sel], S = histStats(G), u = S.use, c = S.cons;
+  const f1 = x => isFinite(x) ? x.toFixed(1) : "–";
+  // Fuel ratio (litres per 1% of energy) for classes with virtual energy, rounded up to the setup's 0.01 steps
+  // the same way the planner does; from races first, then practice and qualifying, then TinyPedal.
+  const veCls = !FUEL_ONLY[G.cls];          // LMP2, LMP3 and GTE run on fuel only (TinyPedal logs a dummy 3.33% for them)
+  const ratioOf = (fl, ve) => veCls && fl > 0 && ve > 0 ? ratioUp(fl / ve) : NaN;
+  const rR = ratioOf(c.rF, c.rV), rP = ratioOf(c.pF, c.pV), rT = S.tp ? ratioOf(S.tp.fuel, S.tp.ve) : NaN;
+  // Following the game with this weekend's laps measured: the same ratio as the planner and the live panel
+  // (older result files read fuel in coarse steps, so 2 laps there can be well off: 0.93 against a real 0.80).
+  const pr = HIST.auto ? plannerRatio() : NaN;
+  const ratio = pr > 0 ? { v: ratioUp(pr), from: "this weekend's laps (as the planner)" }
+    : isFinite(rR) ? { v: rR, from: "races" } : isFinite(rP) ? { v: rP, from: "practice and qualifying" + (c.pN < 5 ? ", only " + c.pN + " laps" : "") } : isFinite(rT) ? { v: rT, from: "TinyPedal's laps" } : null;
+  h += "<div class=\"headline\">" +
+    "<div class=\"stat\"><span class=\"k\">Your race pace</span><span class=\"v\">" + (u.pace > 0 ? mmss(u.pace) : "–") + "</span><span class=\"s\">median, last " + Math.min(5, S.rows.length) + " races</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">Leader's pace</span><span class=\"v\">" + (u.lead > 0 ? mmss(u.lead) : "–") + "</span><span class=\"s\">overall winner</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">Lap 1 slower by</span><span class=\"v\">" + (u.l1 > 0 ? f1(u.l1) + " s" : "–") + "</span><span class=\"s\">start and first-lap traffic</span></div>" +
+    "<div class=\"stat\"><span class=\"k\">A stop cost you</span><span class=\"v\">" + (u.stop > 0 ? Math.round(u.stop) + " s" : "–") + "</span><span class=\"s\">" + (u.lane > 0 ? "pit lane " + Math.round(u.lane) + " s + refuel" : "in-lap + out-lap") + "</span></div>" +
+    (ratio ? "<div class=\"stat\"><span class=\"k\">Fuel ratio</span><span class=\"v\">" + ratio.v.toFixed(2) + "</span><span class=\"s\">L per 1% energy, " + ratio.from + "</span></div>" : "") + "</div>";
+  // Consumption
+  const cparts = [];
+  if (c.rN) cparts.push("races <b>" + c.rF.toFixed(2) + " L" + (isFinite(c.rV) ? " · " + c.rV.toFixed(2) + "%" : "") + "</b> per lap" + (isFinite(rR) ? ", ratio " + rR.toFixed(2) : "") + " (" + c.rN + " laps)");
+  if (c.pN) cparts.push("practice and qualifying <b>" + c.pF.toFixed(2) + " L" + (isFinite(c.pV) ? " · " + c.pV.toFixed(2) + "%" : "") + "</b>" + (isFinite(rP) ? ", ratio " + rP.toFixed(2) : "") + " (" + c.pN + " laps)");
+  if (cparts.length) h += "<div class=\"note plain\">Logged consumption with this car: " + cparts.join(", ") + "." + (isFinite(c.extra) ? " Races burned <b>" + (c.extra * 100).toFixed(1) + "% " + (c.extra >= 0 ? "more" : "less") + "</b> than practice." : "") + " LMU has logged fuel per lap only in recent sessions.</div>";
+  if (S.tp) h += "<div class=\"note plain\">TinyPedal's recent laps here in " + G.cls + " (any car of the class): <b>" + S.tp.fuel.toFixed(2) + " L" + (veCls && S.tp.ve > 0 ? " · " + S.tp.ve.toFixed(2) + "%" : "") + "</b> per lap" + (isFinite(rT) ? ", fuel ratio " + rT.toFixed(2) : "") + ", median of " + S.tp.n + " laps.</div>";
+  // Races
+  if (S.rows.length) {
+    h += "<div class=\"tablebox\"><table class=\"histtable\"><thead><tr><th>Race</th><th>Length</th><th>Your laps</th><th>Leader</th><th>Stops</th><th>Pace</th><th>Lap 1</th></tr></thead><tbody>" +
+      S.rows.slice(0, 8).map(x => "<tr><td>" + dateOf(x.s.n) + "</td><td>" + (x.s.min || "–") + " min</td><td>" + x.s.me.laps + "</td><td>" + (x.s.ld ? x.s.ld.laps : "–") + "</td><td>" + x.s.me.stops + "</td><td>" + (x.med > 0 ? lapfmt(x.med) : "–") + "</td><td>" + (x.l1 > 0 ? "+" + f1(x.l1) + " s" : "–") + "</td></tr>").join("") +
+      "</tbody></table></div>";
+  } else h += "<div class=\"note plain\">No races yet with this car here, only practice or qualifying.</div>";
+  h += "<button class=\"act\" id=\"histUse\" type=\"button\">Use these in the plan</button>" + (HIST.applied ? "<div class=\"foot\">" + HIST.applied + "</div>" : "") +
+    "<div class=\"foot\">Grouped by car model, so every livery and number of the " + G.car + " counts. Pit lane loss takes off the refuel time for the fuel each stop needed, using your current consumption and refuel time.</div>";
+  el.innerHTML = h;
+  $("histSel").addEventListener("change", e => { HIST.sel = e.target.value; HIST.auto = false; HIST.applied = ""; renderHistory(true); });
+  const a = $("histAuto"); if (a) a.addEventListener("click", () => { HIST.auto = true; renderHistory(true); });
+  $("histUse").addEventListener("click", applyHistory);
+}
+
+/* ---------- state ---------- */
+function read() {
+  const v = { mode: $("modeVe").checked ? "ve" : "fuel", formation: $("formation").checked };
+  for (const id of FIELDS) {
+    const el = $(id);
+    v[id] = (el.type === "number") ? (el.value === "" ? NaN : parseFloat(el.value)) : el.value;
+  }
+  return v;
+}
+function write(v) {
+  $("modeVe").checked = v.mode === "ve"; $("modeFuel").checked = v.mode !== "ve";
+  $("formation").checked = !!v.formation;
+  for (const id of FIELDS) { const x = v[id]; $(id).value = (x === undefined || x === null || (typeof x === "number" && isNaN(x))) ? "" : x; }
+}
+function update(save) {
+  const v = read();
+  document.querySelectorAll(".ve-only").forEach(el => { el.hidden = v.mode !== "ve"; });
+  const R = compute(v);
+  render(R);
+  $("ratioOut").textContent = R.ratio > 0 ? R.ratio.toFixed(2) : "–";
+  const tA = parseLap(v.hLapA), tB = parseLap(v.hLapB), dF = v.hFuelA - v.hFuelB, hv = (tA - tB) / dF * 10;
+  const ok = tA > 0 && tB > 0 && Math.abs(dF) >= 5 && hv > 0 && hv <= 2;
+  $("helperUse").hidden = !ok; $("helperUse").dataset.v = ok ? hv.toFixed(2) : "";
+  $("helperOut").textContent = ok ? Math.abs(tA - tB).toFixed(2) + " s over " + Math.abs(dF).toFixed(1) + " L is " + hv.toFixed(2) + " s per 10 L."
+    : (tA > 0 && tB > 0 && isFinite(dF)) ? (Math.abs(dF) < 5 ? "Use laps at least 5 L apart, or the result is mostly noise." : "The heavier lap should be the slower one. Check the numbers.")
+    : "Use two clean laps on similar tyres, one with a heavy tank and one near empty.";
+  if (save) { $("exampleNote").hidden = true; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+}
+function start() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  write(Object.assign({}, DEFAULTS, saved || {}));
+  $("exampleNote").hidden = !!saved;
+  document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", () => update(true)));
+  $("helperUse").addEventListener("click", () => { $("wPer10").value = $("helperUse").dataset.v; update(true); });
+  $("results").addEventListener("click", e => { const b = e.target.closest("button[data-use]"); if (b && !b.disabled) { $("useFrom").value = b.dataset.use; update(true); } });
+  $("resetBtn").addEventListener("click", () => {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    write(DEFAULTS); $("exampleNote").hidden = false; update(false);
+  });
+  update(false);
+  if (LIVE.on) { poll(); renderHistory(true); loadHistory(); }
+}
+start();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Your own data: written by the helper as you drive. Never commit these.
+helper/race-logs/
+helper/pit-extra.json
+helper/pit-stops-log.csv
+helper/lap-history-cache.json
+helper/green-points*.json
+*.csv
+
+# Logos are manufacturers' trademarks: keep yours local (the folder's README stays)
+dashboard/Pit Wall/Logos/*
+!dashboard/Pit Wall/Logos/README.txt
+
+# SimHub's own files and exports
+*.djson.ressources
+*.djson.png
+dashboard/Pit Wall/Videos/
+*.simhubdash
+
+# Windows / editors
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
+dist/

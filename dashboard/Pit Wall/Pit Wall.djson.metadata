@@ -1,0 +1,23 @@
+{
+  "ScreenCount": 1.0,
+  "InGameScreensIndexs": [
+    0
+  ],
+  "IdleScreensIndexs": [
+    0
+  ],
+  "MainPreviewIndex": 0,
+  "IsOverlay": false,
+  "OverlaySizeWarning": false,
+  "MetadataVersion": 2.0,
+  "EnableOnDashboardMessaging": false,
+  "PitScreensIndexs": [],
+  "SimHubVersion": "9.11.2",
+  "Category": null,
+  "Title": "Pit Wall",
+  "Description": "Track map with class colours, session, lap times and live fuel strategy for Le Mans Ultimate",
+  "Author": "Pit Wall contributors",
+  "Width": 2560.0,
+  "Height": 1440.0,
+  "DashboardVersion": "1.0.0"
+}
