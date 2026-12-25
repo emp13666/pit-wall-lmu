@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Strategy page, history: in online result files LMU marks every human driver as a player, so the history could pick up another driver's car and laps. Your own entry is now found by your driver name. If nothing is logged yet for the track and car you are in, the page says so instead of showing another track or car.
+
 ## 1.0.0: first public release
 
 **SimHub dashboard**

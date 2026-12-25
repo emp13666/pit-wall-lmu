@@ -828,6 +828,7 @@ function liveState() {
   const si = LIVE.si, st = LIVE.st, rr = LIVE.rr, inp = read();
   const me = st.find(c => c.player);
   if (!me) return null;
+  if (me.driverName && HIST.sum && !HIST.names[me.driverName]) { HIST.names[me.driverName] = 1; histSave(); if (!HIST.busy) loadHistory(); }
   const lead = st.find(c => c.position === 1) || me;
   const fi = (rr && rr.fuelInfo) || {};
   const maxFuel = fi.maxFuel > 0 ? fi.maxFuel : inp.tank;
@@ -1100,7 +1101,7 @@ async function poll() {
 
 /* ---------- history from your past sessions (LMU result files and TinyPedal), local copy only ---------- */
 // Your sessions are grouped by track and car model (CarType, e.g. "BMW M4 LMGT3"), so every livery and number of that model counts together.
-const HIST = { key: "lmu-history-v2", sum: null, models: {}, tp: {}, busy: false, msg: "", sel: "", auto: true, liveKey: "", applied: "", ok: null };
+const HIST = { key: "lmu-history-v3", sum: null, models: {}, names: {}, noMatch: "", tp: {}, busy: false, msg: "", sel: "", auto: true, liveKey: "", applied: "", ok: null };
 const median = a => { const v = a.filter(x => isFinite(x)).sort((x, y) => x - y); if (!v.length) return NaN; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
 const r2 = x => isFinite(x) ? Math.round(x * 100) / 100 : null;
 function xtag(b, n) { const m = b.match(new RegExp("<" + n + ">([^<]*)</" + n + ">")); return m ? m[1].replace(/&amp;/g, "&").trim() : ""; }
@@ -1116,8 +1117,13 @@ function summarize(text, name) {
   const out = { t: type, trk: xtag(text, "TrackCourse"), venue: xtag(text, "TrackVenue"), min: parseFloat(xtag(text, "Minutes")) || null, models: {} };
   const drivers = text.split("<Driver>").slice(1).map(b => b.split("</Driver>")[0]);
   for (const d of drivers) { const vn = xtag(d, "VehName"), ct = xtag(d, "CarType"); if (vn && ct) out.models[vn] = ct; }
-  const me = drivers.find(d => /<isPlayer>1</.test(d));
-  if (!me) return out;
+  // Online result files mark every human driver with isPlayer 1, so there your own entry is found by your driver
+  // name: the one LMU shows for your car, and the names in files where you were the only player (offline sessions).
+  const players = drivers.filter(d => /<isPlayer>1</.test(d));
+  let me = null;
+  if (players.length === 1) { me = players[0]; out.pn = xtag(me, "Name"); }
+  else if (players.length > 1) me = players.find(d => HIST.names[xtag(d, "Name")]) || null;
+  if (!me) { if (players.length > 1) out.unk = Object.keys(HIST.names).length + 1; return out; }
   const L = xlaps(me), pack = arr => arr.map(r2);
   out.me = { cls: xtag(me, "CarClass"), car: xtag(me, "CarType"), laps: parseInt(xtag(me, "Laps")) || 0, stops: parseInt(xtag(me, "Pitstops")) || 0,
     fin: xtag(me, "FinishStatus"), lt: pack(L.map(x => x.t)), pit: L.map((x, i) => x.pit ? i : -1).filter(i => i >= 0) };
@@ -1133,7 +1139,7 @@ function parseTP(text) {
   return rows.filter(r => r[0] >= 2 && r[1] === 1 && r[3] > 0).map(r => ({ lap: r[2], fuel: r[3], ve: r[4], cap: r[8] }));
 }
 function histSave() {
-  try { localStorage.setItem(HIST.key, JSON.stringify({ sum: HIST.sum, models: HIST.models })); }
+  try { localStorage.setItem(HIST.key, JSON.stringify({ sum: HIST.sum, models: HIST.models, names: HIST.names })); }
   catch (e) { HIST.msg = "History is too large to keep in this browser; it is read again next time."; }
 }
 async function loadHistory() {
@@ -1142,10 +1148,14 @@ async function loadHistory() {
   try {
     const list = await getJ("/history/list");
     HIST.ok = list;
-    if (!HIST.sum) { try { const c = JSON.parse(localStorage.getItem(HIST.key) || "{}"); HIST.sum = c.sum || {}; HIST.models = c.models || {}; } catch (e) { HIST.sum = {}; } }
+    if (!HIST.sum) { try { const c = JSON.parse(localStorage.getItem(HIST.key) || "{}"); HIST.sum = c.sum || {}; HIST.models = c.models || {}; Object.assign(HIST.names, c.names || {}); } catch (e) { HIST.sum = {}; } }
     const names = new Set(list.results.map(x => x.n));
     for (const k of Object.keys(HIST.sum)) if (!names.has(k)) delete HIST.sum[k];
-    const todo = list.results.filter(x => !HIST.sum[x.n] || HIST.sum[x.n].s !== x.s);
+    // Read new or changed files, plus online files where you could not be told apart yet and your names have grown since.
+    // Offline files (you the only player) teach your names; the online files left unclear are then read once more.
+    const nNames = () => Object.keys(HIST.names).length;
+    const stale = x => !HIST.sum[x.n] || HIST.sum[x.n].s !== x.s || (HIST.sum[x.n].unk && HIST.sum[x.n].unk <= nNames());
+    let todo = list.results.filter(stale);
     let done = 0, last = Date.now();
     const worker = async () => {
       while (todo.length) {
@@ -1160,7 +1170,9 @@ async function loadHistory() {
         if (Date.now() - last > 700) { last = Date.now(); HIST.msg = "Reading result files: " + done + " of " + (done + todo.length) + ". This is slow only the first time."; renderHistory(true); }
       }
     };
+    const learn = () => { let n = 0; for (const sm of Object.values(HIST.sum)) if (sm.pn && !HIST.names[sm.pn]) { HIST.names[sm.pn] = 1; n++; } return n; };
     if (todo.length) await Promise.all([worker(), worker(), worker(), worker()]);
+    if (learn()) { todo = list.results.filter(stale); if (todo.length) await Promise.all([worker(), worker(), worker(), worker()]); done++; }
     if (done) histSave();
     HIST.tp = {};
     for (const x of list.tp) {
@@ -1255,11 +1267,25 @@ function renderHistory(force) {
   el.hidden = false;
   if (!force && HIST.busy) return;
   const g = histGroups(), keys = Object.keys(g).sort((a, b) => g[b].last < g[a].last ? -1 : 1);
-  if (HIST.auto) { const lk = histKeyFromLive(); if (lk) HIST.sel = lk; }
+  HIST.noMatch = "";
+  if (HIST.auto) {
+    const lk = histKeyFromLive();
+    if (lk) HIST.sel = lk;
+    else {
+      const me = LIVE.st && LIVE.st.find(c => c.player), trk = LIVE.si && LIVE.si.trackName;
+      const car = me ? HIST.models[me.vehicleName] || me.vehicleName || "" : "";
+      if (trk) {
+        HIST.noMatch = "Nothing logged yet with " + (car ? "the " + car : "this car") + " at " + trk + ". Pick another track or car below to look at it.";
+        const here = keys.filter(k => g[k].trk.toLowerCase() === String(trk).toLowerCase());
+        if (!here.includes(HIST.sel)) HIST.sel = here[0] || "";
+      }
+    }
+  }
   if (!g[HIST.sel]) HIST.sel = keys.find(k => g[k].races) || keys[0] || "";
   let h = "<div class=\"livehead\"><h2>From your history</h2><span>" + (HIST.sum ? Object.keys(HIST.sum).length + " result files" : "") + "</span></div>";
   if (HIST.msg) h += "<div class=\"note plain\">" + HIST.msg + "</div>";
   if (HIST.ok && !HIST.ok.resultsDir) h += "<div class=\"note warn\">LMU's Results folder was not found. Set it at the top of lmu-fuel-helper.ps1.</div>";
+  if (HIST.noMatch && !HIST.busy) h += "<div class=\"note warn\">" + HIST.noMatch + "</div>";
   if (!keys.length) { el.innerHTML = h + (HIST.busy ? "" : "<div class=\"note plain\">No sessions of yours found yet.</div>"); return; }
   h += "<div class=\"histrow\"><select id=\"histSel\" aria-label=\"Track and car model\">" + keys.map(k => "<option value=\"" + k.replace(/"/g, "&quot;") + "\"" + (k === HIST.sel ? " selected" : "") + ">" + g[k].trk + " · " + g[k].car + " (" + g[k].races + " race" + (g[k].races === 1 ? "" : "s") + ")</option>").join("") + "</select>" +
     (HIST.auto ? "<small class=\"dim\">follows the game</small>" : "<button class=\"link\" id=\"histAuto\" type=\"button\">Follow the game</button>") + "</div>";
